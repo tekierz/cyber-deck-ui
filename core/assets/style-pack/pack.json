@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "base": "#0D0E15",
+  "items": [
+    {
+      "id": "chamfered-panel",
+      "name": "Chamfered Panel",
+      "category": "surface",
+      "sectionRef": "§3",
+      "cssClass": "cd-chamfered-panel",
+      "whenToUse": "The default instrument surface — use for any panel that should read as machined hardware rather than a soft card.",
+      "description": "A translucent surface with clip-path corner chamfers and a thin HUD stroke. The anti-bento baseline: instrument, not bento box."
+    },
+    {
+      "id": "notched-panel",
+      "name": "Notched Panel",
+      "category": "surface",
+      "sectionRef": "§3",
+      "cssClass": "cd-notched-panel",
+      "whenToUse": "Use when two panels should interlock, or a panel needs a keyed slot for a header tab or a neighbor to fill.",
+      "description": "A surface with an asymmetric notch cut from one edge so panels can key into each other instead of stacking as identical rectangles."
+    },
+    {
+      "id": "hud-corner-brackets",
+      "name": "HUD Corner Brackets",
+      "category": "frame",
+      "sectionRef": "§5",
+      "cssClass": "cd-hud-corner-brackets",
+      "whenToUse": "Frame a focused instrument or a live-target region without adding a full boxed border.",
+      "description": "Thin-stroke L-brackets pinned to each corner via layered gradients — an angular HUD frame that marks a region as an instrument."
+    },
+    {
+      "id": "warning-stripe-border",
+      "name": "Warning Stripe Border",
+      "category": "frame",
+      "sectionRef": "§5",
+      "cssClass": "cd-warning-stripe-border",
+      "whenToUse": "Reserve for destructive-action zones, alert borders, and error states — stripes must mean something is wrong or dangerous.",
+      "description": "Diagonal EVA hazard striping as a repeating-linear-gradient border. A caution motif, used sparingly by design."
+    },
+    {
+      "id": "magi-status-block",
+      "name": "MAGI Status Block",
+      "category": "status",
+      "sectionRef": "§5",
+      "cssClass": "cd-magi-status-block",
+      "whenToUse": "Report per-subsystem health — a connection, service, or pipeline — with a discrete state word.",
+      "description": "A subsystem status block with NOMINAL / SYNCING / STALE / ERROR variants; error state pulls in warning stripes and red."
+    },
+    {
+      "id": "seven-seg-hero",
+      "name": "Seven-Seg Hero",
+      "category": "readout",
+      "sectionRef": "§8",
+      "cssClass": "cd-seven-seg-hero",
+      "whenToUse": "The single dominant number on a screen — a headline metric, balance, or primary telemetry value.",
+      "description": "An oversized tabular-nums display readout with phosphor glow tuned so the glow haloes but never blurs the digits."
+    },
+    {
+      "id": "mono-data-readout",
+      "name": "Mono Data Readout",
+      "category": "readout",
+      "sectionRef": "§8",
+      "cssClass": "cd-mono-data-readout",
+      "whenToUse": "Apply to every rendered numeric value — money, counts, metrics — so columns never shimmer when values update.",
+      "description": "The workhorse monospace value class with tabular-nums. The data voice of the three-voice type system."
+    },
+    {
+      "id": "system-label",
+      "name": "System Label",
+      "category": "type",
+      "sectionRef": "§8",
+      "cssClass": "cd-system-label",
+      "whenToUse": "Label chrome — headers, field captions, section tags — in terse machine-voiced system-speak.",
+      "description": "Short uppercase, wide letter-spaced display-voice text. For labels only, never long prose."
+    },
+    {
+      "id": "leader-line-callout",
+      "name": "Leader Line Callout",
+      "category": "annotation",
+      "sectionRef": "§3",
+      "cssClass": "cd-leader-line-callout",
+      "whenToUse": "Annotate a value or region schematic-style instead of a caption-under-card, to break the grid.",
+      "description": "A schematic label with a leader line and terminal tick, borrowed from fighter-HUD and blueprint annotation."
+    },
+    {
+      "id": "arc-gauge",
+      "name": "Arc Gauge",
+      "category": "organic",
+      "sectionRef": "§3",
+      "cssClass": "cd-arc-gauge",
+      "whenToUse": "Provide the mandatory non-rectilinear counterweight on a screen while showing a bounded 0–100 value.",
+      "description": "A pure-CSS conic-gradient arc dial with a centered readout — an organic instrument, no rectangles."
+    },
+    {
+      "id": "waveform-strip",
+      "name": "Waveform Strip",
+      "category": "organic",
+      "sectionRef": "§3",
+      "cssClass": "cd-waveform-strip",
+      "whenToUse": "Show a compact activity or signal trace as an organic counterweight along a panel edge.",
+      "description": "A pure-CSS bar-trace waveform built from a repeating gradient — a live-signal motif that reads as biology under armor."
+    },
+    {
+      "id": "scanline-overlay",
+      "name": "Scanline Overlay",
+      "category": "texture",
+      "sectionRef": "§6",
+      "cssClass": "cd-scanline-overlay",
+      "whenToUse": "Lay CRT scanlines over a decorative surface — never over body text or data readouts.",
+      "description": "A repeating-linear-gradient scanline texture at ≤8% alpha applied via a pointer-events-none pseudo-element."
+    },
+    {
+      "id": "phosphor-glow",
+      "name": "Phosphor Glow",
+      "category": "texture",
+      "sectionRef": "§6",
+      "cssClass": "cd-phosphor-glow",
+      "whenToUse": "Give a key readout or accent glyph a CRT phosphor bloom without blurring it.",
+      "description": "A text-shadow phosphor halo in the accent hue, tuned to glow around glyphs while keeping edges crisp."
+    },
+    {
+      "id": "container-break",
+      "name": "Container Break",
+      "category": "annotation",
+      "sectionRef": "§3",
+      "cssClass": "cd-container-break",
+      "whenToUse": "Let a big number, glyph, or rule deliberately overflow its panel bounds to defeat the bento grid.",
+      "description": "A utility that lets an element bleed past its panel edge — an intentional container break for organic composition."
+    }
+  ]
+}

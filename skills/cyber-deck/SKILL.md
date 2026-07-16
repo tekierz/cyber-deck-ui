@@ -14,6 +14,12 @@ that drift.
 For a worked example of binding this language to one real application, see
 `references/taxbot9000-example.md`.
 
+A machine-readable companion — the **style pack** — ships at
+`${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/` (`pack.json` catalog,
+`style-pack.css` token-driven implementations, `gallery.html` visual
+specimen sheet). When building UI in this language, pull pack-item CSS as a
+starting point instead of re-deriving these treatments from prose.
+
 ## 1. The aesthetic in one paragraph
 
 Cyberpunk · retro-future · CRT · Neon Genesis Evangelion · neo-brutalist ·

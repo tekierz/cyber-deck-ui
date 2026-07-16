@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER-DECK://REVIEW</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 0h14v14l-2 2H0V2z' fill='%230D0E15'/%3E%3Cpath d='M3 8h6M11 8h2M8 3v3M8 11v2' stroke='%23E8965A' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+  /* Self-contained tool chrome. Token values mirror the style pack so the
+     tool itself speaks the language it reviews. */
+  :root {
+    --cd-bg: #0D0E15;
+    --cd-surface-1: rgba(255, 255, 255, 0.03);
+    --cd-surface-2: rgba(255, 255, 255, 0.06);
+    --cd-surface-3: rgba(255, 255, 255, 0.10);
+    --cd-line: rgba(255, 255, 255, 0.14);
+    --cd-line-dim: rgba(255, 255, 255, 0.07);
+    --cd-text: #D9DCE6;
+    --cd-text-dim: #8A8FA3;
+    --cd-orange: #C96A15;
+    --cd-orange-bright: #E8965A;
+    --cd-red: #C2333C;
+    --cd-green: #4EAD28;
+    --cd-cyan: #2492BC;
+    --cd-magenta: #D14FA6;
+    --cd-violet: #9B78E8;
+    --cd-glow: 0 0 6px rgba(232, 150, 90, 0.55);
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--cd-bg); color: var(--cd-text);
+    font-family: var(--font-body); font-size: 13px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .syslabel {
+    font-family: var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.14em; font-size: 10px; color: var(--cd-text-dim);
+  }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  /* ── header ─────────────────────────────────────────────── */
+  header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 16px 10px 20px;
+    border-bottom: 1px solid var(--cd-line);
+    background: var(--cd-surface-1);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  header h1 {
+    margin: 0; font-family: var(--font-mono); font-size: 14px;
+    letter-spacing: 0.18em; color: var(--cd-text); font-weight: 600;
+  }
+  header h1 .accent { color: var(--cd-orange-bright); text-shadow: var(--cd-glow); }
+  #save-state { margin-left: auto; }
+  #save-state.unsaved { color: var(--cd-orange-bright); }
+  #save-state.error { color: var(--cd-red); }
+  #save-btn {
+    font-family: var(--font-mono); letter-spacing: 0.12em; font-size: 11px;
+    background: transparent; color: var(--cd-orange-bright);
+    border: 1px solid var(--cd-orange); padding: 6px 18px; cursor: pointer;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  #save-btn:hover { background: rgba(201, 106, 21, 0.15); }
+
+  main { flex: 1; display: flex; min-height: 0; }
+
+  /* ── left rail: screens ─────────────────────────────────── */
+  #screen-rail {
+    width: 200px; flex: none; border-right: 1px solid var(--cd-line-dim);
+    padding: 12px 0; overflow-y: auto; background: var(--cd-surface-1);
+  }
+  #screen-rail .syslabel { padding: 0 14px 8px; display: block; }
+  .screen-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 8px; padding: 8px 14px; cursor: pointer;
+    border-left: 2px solid transparent; color: var(--cd-text-dim);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+    text-transform: uppercase; overflow-wrap: anywhere;
+  }
+  .screen-item:hover { background: var(--cd-surface-2); }
+  .screen-item.active {
+    color: var(--cd-text); border-left-color: var(--cd-orange);
+    background: var(--cd-surface-2);
+  }
+  .screen-item .count { color: var(--cd-orange-bright); }
+  .screen-item .count.zero { color: var(--cd-text-dim); opacity: 0.5; }
+
+  /* ── stage ──────────────────────────────────────────────── */
+  #stage-wrap { flex: 1; min-width: 0; overflow: auto; position: relative; padding: 18px; }
+  #stage {
+    position: relative; margin: 0 auto; width: fit-content;
+    border: 1px solid var(--cd-line); background: #000;
+  }
+  #stage img { display: block; max-width: 100%; }
+  #stage iframe { display: block; width: 1440px; height: 1000px; border: 0; background: #000; }
+  #overlay { position: absolute; inset: 0; cursor: crosshair; z-index: 5; }
+  #stage-hint {
+    position: sticky; top: 0; left: 0; z-index: 6; width: fit-content;
+    margin: 0 0 10px; padding: 3px 10px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--cd-text-dim); background: var(--cd-surface-2);
+    border: 1px solid var(--cd-line-dim); text-transform: uppercase;
+  }
+  #empty-stage {
+    max-width: 520px; margin: 12vh auto 0; padding: 24px;
+    border: 1px dashed var(--cd-line); color: var(--cd-text-dim);
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.7;
+  }
+
+  /* markers */
+  .marker { position: absolute; z-index: 7; }
+  .marker .chip {
+    position: absolute; top: -11px; left: -11px;
+    width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    color: #0D0E15; background: var(--intent, var(--cd-cyan));
+    clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
+    cursor: pointer; user-select: none;
+  }
+  .marker.region {
+    border: 1.5px dashed var(--intent, var(--cd-cyan));
+    background: color-mix(in srgb, var(--intent, var(--cd-cyan)) 8%, transparent);
+  }
+  .marker.selected .chip { outline: 2px solid var(--cd-text); }
+  .marker.resolved { opacity: 0.35; }
+  #drag-ghost {
+    position: absolute; z-index: 8; border: 1.5px dashed var(--cd-orange-bright);
+    background: rgba(201, 106, 21, 0.10); pointer-events: none; display: none;
+  }
+
+  /* ── right rail: annotations ────────────────────────────── */
+  #anno-rail {
+    width: 360px; flex: none; border-left: 1px solid var(--cd-line-dim);
+    overflow-y: auto; padding: 12px; background: var(--cd-surface-1);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .anno-card {
+    border: 1px solid var(--cd-line-dim); background: var(--cd-surface-2);
+    padding: 10px; position: relative;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .anno-card.selected { border-color: var(--cd-orange); }
+  .anno-card.resolved { opacity: 0.55; }
+  .anno-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .anno-head .idx {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    color: #0D0E15; background: var(--intent, var(--cd-cyan));
+    width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
+  }
+  .anno-head .kind { flex: 1; }
+  .anno-head button {
+    background: none; border: none; color: var(--cd-text-dim);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+    cursor: pointer; padding: 2px 4px;
+  }
+  .anno-head button:hover { color: var(--cd-red); }
+  .anno-head .resolve-toggle:hover { color: var(--cd-green); }
+  .anno-card textarea {
+    width: 100%; min-height: 44px; resize: vertical;
+    background: rgba(0, 0, 0, 0.35); color: var(--cd-text);
+    border: 1px solid var(--cd-line-dim); font-family: var(--font-body);
+    font-size: 12px; padding: 6px;
+  }
+  .anno-card textarea:focus { outline: 1px solid var(--cd-orange); }
+  .intent-row { display: flex; gap: 4px; margin: 8px 0; flex-wrap: wrap; }
+  .intent-btn {
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 8px; cursor: pointer;
+    background: transparent; color: var(--cd-text-dim);
+    border: 1px solid var(--cd-line-dim);
+  }
+  .intent-btn.active { color: #0D0E15; background: var(--ic); border-color: var(--ic); font-weight: 700; }
+  .pack-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .pack-chip {
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em;
+    padding: 3px 7px; cursor: pointer; background: transparent;
+    color: var(--cd-text-dim); border: 1px solid var(--cd-line-dim);
+    clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  }
+  .pack-chip.on { color: var(--cd-orange-bright); border-color: var(--cd-orange); background: rgba(201, 106, 21, 0.12); }
+  #rail-empty { color: var(--cd-text-dim); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; line-height: 1.8; padding: 8px 4px; }
+  footer {
+    padding: 6px 20px; border-top: 1px solid var(--cd-line-dim);
+    display: flex; gap: 18px; align-items: baseline;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>CYBER-DECK<span class="accent">://</span>REVIEW</h1>
+  <span id="screen-title" class="syslabel"></span>
+  <span id="save-state" class="syslabel num">LOADING…</span>
+  <button id="save-btn" type="button">SAVE</button>
+</header>
+
+<main>
+  <nav id="screen-rail"><span class="syslabel">SCREENS</span></nav>
+  <div id="stage-wrap">
+    <div id="stage-hint">CLICK = PIN · DRAG = REGION · CLICK MARKER = EDIT</div>
+    <div id="stage"></div>
+  </div>
+  <aside id="anno-rail"></aside>
+</main>
+
+<footer>
+  <span class="syslabel">UNRESOLVED <span id="f-unresolved" class="num">0</span></span>
+  <span class="syslabel">TOTAL <span id="f-total" class="num">0</span></span>
+  <span class="syslabel" style="margin-left:auto">WHEN FINISHED: SAVE, THEN TELL YOUR AGENT TO READ THE ANNOTATIONS</span>
+</footer>
+
+<script>
+'use strict';
+
+const INTENTS = [
+  { id: 'convert',  color: 'var(--cd-cyan)' },
+  { id: 'restyle',  color: 'var(--cd-violet)' },
+  { id: 'keep',     color: 'var(--cd-green)' },
+  { id: 'remove',   color: 'var(--cd-red)' },
+  { id: 'question', color: 'var(--cd-orange-bright)' },
+];
+const intentColor = id => (INTENTS.find(i => i.id === id) || INTENTS[0]).color;
+
+const state = {
+  screens: [],        // [{file,title,mode}]
+  pack: [],           // [{id,name,category,whenToUse}]
+  annotations: [],    // all screens
+  current: null,      // screen file
+  selected: null,     // annotation id
+  dirty: false,
+  saveTimer: null,
+};
+
+const $ = sel => document.querySelector(sel);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+const uid = () => 'a-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+const nowIso = () => new Date().toISOString();
+
+/* ── boot ─────────────────────────────────────────────────── */
+async function boot() {
+  const [manifest, packDoc, annoDoc] = await Promise.all([
+    fetch('./manifest.json').then(r => r.ok ? r.json() : { screens: [] }).catch(() => ({ screens: [] })),
+    fetch('./style-pack/pack.json').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+    fetch('/__deck_annotations__').then(r => r.ok ? r.json() : { annotations: [] }).catch(() => ({ annotations: [] })),
+  ]);
+  state.screens = manifest.screens || [];
+  state.pack = packDoc.items || [];
+  state.annotations = (annoDoc.annotations || []).map(a => ({ packItems: [], resolved: false, ...a }));
+  state.current = state.screens.length ? state.screens[0].file : null;
+  setSaveState('NOMINAL');
+  renderAll();
+}
+
+/* ── save ─────────────────────────────────────────────────── */
+function setSaveState(txt, cls) {
+  const n = $('#save-state');
+  n.textContent = txt;
+  n.className = 'syslabel num' + (cls ? ' ' + cls : '');
+}
+function markDirty() {
+  state.dirty = true;
+  setSaveState('UNSAVED', 'unsaved');
+  clearTimeout(state.saveTimer);
+  state.saveTimer = setTimeout(save, 2500);
+  renderFooter();
+}
+async function save() {
+  clearTimeout(state.saveTimer);
+  try {
+    const r = await fetch('/__deck_annotations__', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state.annotations),
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    state.dirty = false;
+    setSaveState('SAVED ' + new Date().toLocaleTimeString());
+  } catch (e) {
+    setSaveState('SAVE ERROR — RETRY', 'error');
+  }
+}
+$('#save-btn').addEventListener('click', save);
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); }
+});
+window.addEventListener('beforeunload', e => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ── rendering ────────────────────────────────────────────── */
+function renderAll() { renderRail(); renderStage(); renderAnnoRail(); renderFooter(); }
+
+function renderRail() {
+  const rail = $('#screen-rail');
+  rail.replaceChildren(el('span', 'syslabel', 'SCREENS'));
+  if (!state.screens.length) {
+    rail.appendChild(el('div', 'screen-item', 'NO SCREENS FOUND'));
+    return;
+  }
+  for (const s of state.screens) {
+    const item = el('div', 'screen-item' + (s.file === state.current ? ' active' : ''));
+    item.appendChild(el('span', '', s.title || s.file));
+    const n = state.annotations.filter(a => a.screen === s.file && !a.resolved).length;
+    item.appendChild(el('span', 'count num' + (n ? '' : ' zero'), String(n).padStart(2, '0')));
+    item.addEventListener('click', () => { state.current = s.file; state.selected = null; renderAll(); });
+    rail.appendChild(item);
+  }
+}
+
+function renderStage() {
+  const stage = $('#stage');
+  stage.replaceChildren();
+  const scr = state.screens.find(s => s.file === state.current);
+  $('#screen-title').textContent = scr ? ('TARGET: ' + (scr.title || scr.file)) : '';
+  if (!scr) {
+    const msg = el('div', '', '');
+    msg.id = 'empty-stage';
+    msg.textContent = 'NO SCREENS LOADED. Drop screenshots (*.png/*.jpg) or HTML mockups into .cyber-deck/review/screens/ and re-run the launcher to rebuild the manifest.';
+    stage.appendChild(msg);
+    return;
+  }
+  let media;
+  if (scr.mode === 'iframe') {
+    media = document.createElement('iframe');
+    media.setAttribute('sandbox', 'allow-scripts');
+    media.src = './' + scr.file;
+  } else {
+    media = document.createElement('img');
+    media.src = './' + scr.file;
+    media.alt = scr.title || scr.file;
+  }
+  stage.appendChild(media);
+  const overlay = el('div', '');
+  overlay.id = 'overlay';
+  stage.appendChild(overlay);
+  const ghost = el('div', '');
+  ghost.id = 'drag-ghost';
+  stage.appendChild(ghost);
+  bindOverlay(overlay, ghost);
+  renderMarkers(overlay);
+}
+
+function renderMarkers(overlay) {
+  overlay.replaceChildren();
+  const list = state.annotations.filter(a => a.screen === state.current);
+  list.forEach((a, i) => {
+    const m = el('div', 'marker ' + a.kind
+      + (a.id === state.selected ? ' selected' : '')
+      + (a.resolved ? ' resolved' : ''));
+    m.style.setProperty('--intent', intentColor(a.intent));
+    m.style.left = a.x + '%';
+    m.style.top = a.y + '%';
+    if (a.kind === 'region') { m.style.width = a.w + '%'; m.style.height = a.h + '%'; }
+    const chip = el('div', 'chip', String(i + 1));
+    chip.title = a.comment || '';
+    chip.addEventListener('click', e => { e.stopPropagation(); selectAnno(a.id); });
+    m.appendChild(chip);
+    overlay.appendChild(m);
+  });
+}
+
+function bindOverlay(overlay, ghost) {
+  let start = null;
+  overlay.addEventListener('pointerdown', e => {
+    if (e.target !== overlay) return;
+    const r = overlay.getBoundingClientRect();
+    start = { px: e.clientX, py: e.clientY, r };
+    overlay.setPointerCapture(e.pointerId);
+  });
+  overlay.addEventListener('pointermove', e => {
+    if (!start) return;
+    const dx = e.clientX - start.px, dy = e.clientY - start.py;
+    if (Math.hypot(dx, dy) < 8) { ghost.style.display = 'none'; return; }
+    ghost.style.display = 'block';
+    ghost.style.left = (Math.min(e.clientX, start.px) - start.r.left) + 'px';
+    ghost.style.top = (Math.min(e.clientY, start.py) - start.r.top) + 'px';
+    ghost.style.width = Math.abs(dx) + 'px';
+    ghost.style.height = Math.abs(dy) + 'px';
+  });
+  overlay.addEventListener('pointerup', e => {
+    if (!start) return;
+    const { r } = start;
+    ghost.style.display = 'none';
+    const dx = e.clientX - start.px, dy = e.clientY - start.py;
+    const pct = v => Math.round(v * 1000) / 10;
+    let a;
+    if (Math.hypot(dx, dy) < 8) {
+      a = { kind: 'pin', x: pct((e.clientX - r.left) / r.width), y: pct((e.clientY - r.top) / r.height), w: 0, h: 0 };
+    } else {
+      a = {
+        kind: 'region',
+        x: pct((Math.min(e.clientX, start.px) - r.left) / r.width),
+        y: pct((Math.min(e.clientY, start.py) - r.top) / r.height),
+        w: pct(Math.abs(dx) / r.width),
+        h: pct(Math.abs(dy) / r.height),
+      };
+    }
+    start = null;
+    const anno = {
+      id: uid(), screen: state.current, ...a,
+      comment: '', intent: 'convert', packItems: [], resolved: false,
+      created: nowIso(), updated: nowIso(),
+    };
+    state.annotations.push(anno);
+    state.selected = anno.id;
+    markDirty(); renderAll();
+    const ta = document.querySelector('.anno-card.selected textarea');
+    if (ta) ta.focus();
+  });
+  overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { start = null; ghost.style.display = 'none'; } });
+}
+
+function selectAnno(id) {
+  state.selected = id;
+  renderAll();
+  const card = document.querySelector('.anno-card.selected');
+  if (card) card.scrollIntoView({ block: 'nearest' });
+}
+
+function touch(a) { a.updated = nowIso(); markDirty(); }
+
+function renderAnnoRail() {
+  const rail = $('#anno-rail');
+  rail.replaceChildren();
+  const list = state.annotations.filter(a => a.screen === state.current);
+  if (!list.length) {
+    const hint = el('div', '', '');
+    hint.id = 'rail-empty';
+    hint.textContent = 'NO ANNOTATIONS ON THIS SCREEN. Click the screen to drop a pin, or drag to mark a region. Assign style-pack units and an intent to each.';
+    rail.appendChild(hint);
+    return;
+  }
+  list.forEach((a, i) => {
+    const card = el('div', 'anno-card'
+      + (a.id === state.selected ? ' selected' : '')
+      + (a.resolved ? ' resolved' : ''));
+    card.style.setProperty('--intent', intentColor(a.intent));
+    card.addEventListener('click', () => { if (state.selected !== a.id) selectAnno(a.id); });
+
+    const head = el('div', 'anno-head');
+    head.appendChild(el('div', 'idx', String(i + 1)));
+    head.appendChild(el('span', 'kind syslabel', a.kind + (a.resolved ? ' · RESOLVED' : '')));
+    const resolveBtn = el('button', 'resolve-toggle', a.resolved ? 'REOPEN' : 'RESOLVE');
+    resolveBtn.addEventListener('click', e => { e.stopPropagation(); a.resolved = !a.resolved; touch(a); renderAll(); });
+    head.appendChild(resolveBtn);
+    const delBtn = el('button', '', 'DELETE');
+    delBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      state.annotations = state.annotations.filter(x => x.id !== a.id);
+      if (state.selected === a.id) state.selected = null;
+      markDirty(); renderAll();
+    });
+    head.appendChild(delBtn);
+    card.appendChild(head);
+
+    const ta = document.createElement('textarea');
+    ta.placeholder = 'What should happen to this element?';
+    ta.value = a.comment || '';
+    ta.addEventListener('input', () => { a.comment = ta.value; touch(a); renderFooter(); });
+    ta.addEventListener('click', e => e.stopPropagation());
+    card.appendChild(ta);
+
+    const row = el('div', 'intent-row');
+    for (const it of INTENTS) {
+      const b = el('button', 'intent-btn' + (a.intent === it.id ? ' active' : ''), it.id);
+      b.style.setProperty('--ic', it.color);
+      b.addEventListener('click', e => { e.stopPropagation(); a.intent = it.id; touch(a); renderAll(); });
+      row.appendChild(b);
+    }
+    card.appendChild(row);
+
+    card.appendChild(el('span', 'syslabel', 'STYLE-PACK UNITS'));
+    const packRow = el('div', 'pack-row');
+    if (!state.pack.length) {
+      packRow.appendChild(el('span', 'syslabel', 'PACK NOT LOADED'));
+    }
+    for (const p of state.pack) {
+      const chip = el('button', 'pack-chip' + (a.packItems.includes(p.id) ? ' on' : ''), p.id);
+      chip.title = (p.name || p.id) + ' — ' + (p.whenToUse || p.category || '');
+      chip.addEventListener('click', e => {
+        e.stopPropagation();
+        a.packItems = a.packItems.includes(p.id)
+          ? a.packItems.filter(x => x !== p.id)
+          : [...a.packItems, p.id];
+        touch(a); renderAnnoRail();
+      });
+      packRow.appendChild(chip);
+    }
+    card.appendChild(packRow);
+    rail.appendChild(card);
+  });
+}
+
+function renderFooter() {
+  $('#f-total').textContent = String(state.annotations.length);
+  $('#f-unresolved').textContent = String(state.annotations.filter(a => !a.resolved).length);
+}
+
+boot();
+</script>
+</body>
+</html>

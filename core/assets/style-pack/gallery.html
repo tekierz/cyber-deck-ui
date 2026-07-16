@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER-DECK STYLE PACK</title>
+  <link rel="stylesheet" href="./style-pack.css" />
+  <style>
+    /* Gallery chrome — routes color through the pack tokens (§7/§9). */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--cd-bg);
+      color: var(--cd-text);
+      font-family: var(--cd-font-body);
+      padding: 40px clamp(24px, 4vw, 64px) 96px;
+      overflow-x: hidden;
+      background-image:
+        repeating-linear-gradient(0deg,
+          rgba(231,236,245,0.02) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg,
+          rgba(231,236,245,0.02) 0 1px, transparent 1px 32px);
+    }
+    .deck { max-width: 1440px; margin: 0 auto; }
+
+    /* Header — terse uppercase system-speak. */
+    .deck-head {
+      display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--cd-frame);
+      padding-bottom: 14px; margin-bottom: 8px;
+    }
+    .deck-head h1 {
+      font-family: var(--cd-font-display);
+      text-transform: uppercase; letter-spacing: 0.28em;
+      font-size: clamp(1.1rem, 2.4vw, 1.7rem); font-weight: 700;
+      margin: 0; color: var(--cd-text);
+    }
+    .deck-head .sub {
+      font-family: var(--cd-font-mono); font-variant-numeric: tabular-nums;
+      color: var(--cd-orange); letter-spacing: 0.14em; font-size: 0.8rem;
+    }
+    .deck-head .meta {
+      margin-left: auto; color: var(--cd-text-dim);
+      font-family: var(--cd-font-mono); font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Anti-bento field: irregular column rhythm, non-uniform starts (§3). */
+    .field {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+      align-items: start;
+    }
+
+    /* Specimen frame — label + id + category + caption. Sizes vary. */
+    .spec {
+      position: relative;
+      background: var(--cd-surface-1);
+      border: 1px solid var(--cd-border);
+      padding: 14px 16px 16px;
+    }
+    .spec > .stage { margin: 14px 0 10px; }
+    .spec-head {
+      display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    }
+    .spec-head .name {
+      font-family: var(--cd-font-display); text-transform: uppercase;
+      letter-spacing: 0.16em; font-size: 0.82rem; color: var(--cd-text);
+    }
+    .spec-head .id {
+      font-family: var(--cd-font-mono); font-size: 0.68rem;
+      color: var(--cd-orange); letter-spacing: 0.06em;
+    }
+    .spec-head .cat {
+      margin-left: auto; font-family: var(--cd-font-mono);
+      font-size: 0.62rem; color: var(--cd-text-dim);
+      text-transform: uppercase; letter-spacing: 0.14em;
+      border: 1px solid var(--cd-border); padding: 2px 6px;
+    }
+    .spec .cap {
+      font-size: 0.72rem; line-height: 1.45; color: var(--cd-text-dim);
+      max-width: 46ch;
+    }
+    .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .kv { display: flex; flex-direction: column; gap: 3px; }
+
+    /* Irregular placement — deliberate off-axis / rotation (§3). */
+    .c-12 { grid-column: span 12; }
+    .c-8  { grid-column: span 8; }
+    .c-7  { grid-column: span 7; }
+    .c-6  { grid-column: span 6; }
+    .c-5  { grid-column: span 5; }
+    .c-4  { grid-column: span 4; }
+    .c-3  { grid-column: span 3; }
+    .push { margin-top: 34px; }
+    .tilt { transform: rotate(-0.6deg); }
+    .tilt-r { transform: rotate(0.5deg); }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="deck-head">
+      <h1>CYBER-DECK://STYLE-PACK</h1>
+      <span class="sub">— 14 UNITS CATALOGUED</span>
+      <span class="meta">BASE #0D0E15 · REACTOR FIELD — NOMINAL</span>
+    </header>
+
+    <div class="field">
+
+      <!-- 01 chamfered-panel — dominant, irregular position (surface) -->
+      <section class="spec c-7 cd-scanline-overlay">
+        <div class="spec-head">
+          <span class="name">Chamfered Panel</span>
+          <span class="id">chamfered-panel</span>
+          <span class="cat">surface</span>
+        </div>
+        <div class="stage">
+          <div class="cd-chamfered-panel">
+            <div class="cd-system-label">SUBSYSTEM // COOLANT LOOP A</div>
+            <div class="row" style="margin-top:12px">
+              <div class="kv">
+                <span class="cd-system-label">FLOW RATE</span>
+                <span class="cd-mono-data-readout">1,284.6 L/MIN</span>
+              </div>
+              <div class="kv">
+                <span class="cd-system-label">PRESSURE</span>
+                <span class="cd-mono-data-readout is-pos">+2.14 BAR</span>
+              </div>
+              <div class="kv">
+                <span class="cd-system-label">DRIFT</span>
+                <span class="cd-mono-data-readout is-neg">-0.03 BAR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="cap">The default instrument surface — use for any panel that
+          should read as machined hardware rather than a soft card.</p>
+      </section>
+
+      <!-- 02 seven-seg-hero — hero readout, tall (readout) + container break -->
+      <section class="spec c-5 push">
+        <div class="spec-head">
+          <span class="name">Seven-Seg Hero</span>
+          <span class="id">seven-seg-hero</span>
+          <span class="cat">readout</span>
+        </div>
+        <div class="stage">
+          <div class="cd-system-label">CORE OUTPUT</div>
+          <div class="cd-seven-seg-hero">98.42<span
+            style="font-size:1.4rem;color:var(--cd-text-dim)"> MW</span></div>
+          <div class="cd-leader-line-callout" style="margin-top:8px">NOMINAL BAND 90–100</div>
+        </div>
+        <p class="cap">The single dominant number on a screen — a headline
+          metric, balance, or primary telemetry value.</p>
+      </section>
+
+      <!-- 03 magi-status-block — status column, four states (status) -->
+      <section class="spec c-4 tilt">
+        <div class="spec-head">
+          <span class="name">MAGI Status Block</span>
+          <span class="id">magi-status-block</span>
+          <span class="cat">status</span>
+        </div>
+        <div class="stage" style="display:grid;gap:8px">
+          <div class="cd-magi-status-block is-nominal">
+            <span class="cd-magi-name">MELCHIOR · 01</span>
+            <span class="cd-magi-state">NOMINAL</span>
+          </div>
+          <div class="cd-magi-status-block is-syncing">
+            <span class="cd-magi-name">BALTHASAR · 02</span>
+            <span class="cd-magi-state">SYNCING</span>
+          </div>
+          <div class="cd-magi-status-block is-stale">
+            <span class="cd-magi-name">CASPER · 03</span>
+            <span class="cd-magi-state">STALE</span>
+          </div>
+          <div class="cd-magi-status-block is-error">
+            <span class="cd-magi-name">RELAY · 04</span>
+            <span class="cd-magi-state">ERROR</span>
+          </div>
+        </div>
+        <p class="cap">Per-subsystem health — a connection, service, or
+          pipeline — with a discrete state word.</p>
+      </section>
+
+      <!-- 04 arc-gauge — organic counterweight (organic) -->
+      <section class="spec c-3">
+        <div class="spec-head">
+          <span class="name">Arc Gauge</span>
+          <span class="id">arc-gauge</span>
+          <span class="cat">organic</span>
+        </div>
+        <div class="stage" style="display:grid;place-items:center">
+          <div class="cd-arc-gauge" style="--cd-gauge-val:73">
+            <div style="display:grid;place-items:center">
+              <span class="cd-arc-value">73</span>
+              <span class="cd-arc-unit">FIELD %</span>
+            </div>
+          </div>
+        </div>
+        <p class="cap">The mandatory non-rectilinear counterweight while
+          showing a bounded 0–100 value.</p>
+      </section>
+
+      <!-- 05 hud-corner-brackets — frame -->
+      <section class="spec c-5">
+        <div class="spec-head">
+          <span class="name">HUD Corner Brackets</span>
+          <span class="id">hud-corner-brackets</span>
+          <span class="cat">frame</span>
+        </div>
+        <div class="stage">
+          <div class="cd-hud-corner-brackets">
+            <div class="cd-system-label">TARGET LOCK // GRID 44-A</div>
+            <div class="cd-mono-data-readout" style="margin-top:8px">
+              LAT 35.6764  LON 139.6503</div>
+            <div class="cd-mono-data-readout is-pos">RANGE 0.42 KM · TRACKING</div>
+          </div>
+        </div>
+        <p class="cap">Frame a focused instrument or live-target region
+          without adding a full boxed border.</p>
+      </section>
+
+      <!-- 06 waveform-strip — organic, wide (container break) -->
+      <section class="spec c-4 push">
+        <div class="spec-head">
+          <span class="name">Waveform Strip</span>
+          <span class="id">waveform-strip</span>
+          <span class="cat">organic</span>
+        </div>
+        <div class="stage">
+          <div class="cd-system-label">SIGNAL // SENSOR ARRAY</div>
+          <div class="cd-waveform-strip" style="margin-top:10px"></div>
+          <div class="cd-mono-data-readout" style="margin-top:8px">
+            f 44.1 kHz · pk -6.2 dB</div>
+        </div>
+        <p class="cap">A compact activity or signal trace as an organic
+          counterweight along a panel edge.</p>
+      </section>
+
+      <!-- 07 notched-panel — surface, interlocking -->
+      <section class="spec c-3 tilt-r">
+        <div class="spec-head">
+          <span class="name">Notched Panel</span>
+          <span class="id">notched-panel</span>
+          <span class="cat">surface</span>
+        </div>
+        <div class="stage">
+          <div class="cd-notched-panel">
+            <div class="cd-system-label">DOCK BAY 02</div>
+            <div class="cd-mono-data-readout" style="margin-top:8px">
+              CLAMP 1 · LOCKED</div>
+            <div class="cd-mono-data-readout">CLAMP 2 · LOCKED</div>
+          </div>
+        </div>
+        <p class="cap">Use when two panels should interlock, or a panel needs a
+          keyed slot for a header tab or neighbor.</p>
+      </section>
+
+      <!-- 08 warning-stripe-border — frame, alert -->
+      <section class="spec c-5">
+        <div class="spec-head">
+          <span class="name">Warning Stripe Border</span>
+          <span class="id">warning-stripe-border</span>
+          <span class="cat">frame</span>
+        </div>
+        <div class="stage">
+          <div class="cd-warning-stripe-border">
+            <div class="cd-system-label is-hot">CAUTION // PURGE ARMED</div>
+            <div class="cd-mono-data-readout" style="margin-top:6px">
+              HOLD 3.0 S TO CONFIRM</div>
+          </div>
+        </div>
+        <p class="cap">Reserve for destructive-action zones, alert borders, and
+          error states — stripes mean danger.</p>
+      </section>
+
+      <!-- 09 mono-data-readout — readout, tabular grid -->
+      <section class="spec c-4">
+        <div class="spec-head">
+          <span class="name">Mono Data Readout</span>
+          <span class="id">mono-data-readout</span>
+          <span class="cat">readout</span>
+        </div>
+        <div class="stage" style="display:grid;gap:6px">
+          <div class="row"><span class="cd-system-label" style="width:9ch">INFLOW</span>
+            <span class="cd-mono-data-readout is-pos">+ 12,430.00</span></div>
+          <div class="row"><span class="cd-system-label" style="width:9ch">OUTFLOW</span>
+            <span class="cd-mono-data-readout is-neg">-  9,881.25</span></div>
+          <div class="row"><span class="cd-system-label" style="width:9ch">NET</span>
+            <span class="cd-mono-data-readout">+  2,548.75</span></div>
+        </div>
+        <p class="cap">Apply to every rendered numeric value so columns never
+          shimmer when values update.</p>
+      </section>
+
+      <!-- 10 system-label — type -->
+      <section class="spec c-3 push">
+        <div class="spec-head">
+          <span class="name">System Label</span>
+          <span class="id">system-label</span>
+          <span class="cat">type</span>
+        </div>
+        <div class="stage" style="display:grid;gap:10px">
+          <span class="cd-system-label">SYNC :// REMOTE</span>
+          <span class="cd-system-label">NET FLOW — 24H</span>
+          <span class="cd-system-label is-hot">ALERT // FIELD BREACH</span>
+        </div>
+        <p class="cap">Label chrome — headers, field captions, tags — in terse
+          machine-voiced system-speak.</p>
+      </section>
+
+      <!-- 11 leader-line-callout — annotation -->
+      <section class="spec c-4">
+        <div class="spec-head">
+          <span class="name">Leader Line Callout</span>
+          <span class="id">leader-line-callout</span>
+          <span class="cat">annotation</span>
+        </div>
+        <div class="stage" style="display:grid;gap:12px">
+          <span class="cd-leader-line-callout">ENTRY PLUG DEPTH 2.40 M</span>
+          <span class="cd-leader-line-callout">LCL SATURATION 88%</span>
+        </div>
+        <p class="cap">Annotate a value or region schematic-style instead of a
+          caption-under-card, to break the grid.</p>
+      </section>
+
+      <!-- 12 phosphor-glow — texture -->
+      <section class="spec c-3 tilt">
+        <div class="spec-head">
+          <span class="name">Phosphor Glow</span>
+          <span class="id">phosphor-glow</span>
+          <span class="cat">texture</span>
+        </div>
+        <div class="stage" style="display:grid;place-items:center;padding:10px 0">
+          <span class="cd-phosphor-glow" style="font-family:var(--cd-font-mono);
+            font-size:2rem;font-variant-numeric:tabular-nums">A-77</span>
+        </div>
+        <p class="cap">Give a key readout or accent glyph a CRT phosphor bloom
+          without blurring it.</p>
+      </section>
+
+      <!-- 13 scanline-overlay — texture, wide -->
+      <section class="spec c-5 cd-scanline-overlay">
+        <div class="spec-head">
+          <span class="name">Scanline Overlay</span>
+          <span class="id">scanline-overlay</span>
+          <span class="cat">texture</span>
+        </div>
+        <div class="stage">
+          <div class="cd-chamfered-panel cd-scanline-overlay">
+            <div class="cd-system-label">CRT FEED // CAM 3</div>
+            <div class="cd-mono-data-readout" style="margin-top:8px">
+              REC 00:14:22 · 30 FPS</div>
+          </div>
+        </div>
+        <p class="cap">Lay CRT scanlines over a decorative surface — never over
+          body text or data readouts.</p>
+      </section>
+
+      <!-- 14 container-break — annotation, overflow -->
+      <section class="spec c-7 push">
+        <div class="spec-head">
+          <span class="name">Container Break</span>
+          <span class="id">container-break</span>
+          <span class="cat">annotation</span>
+        </div>
+        <div class="stage">
+          <div class="cd-chamfered-panel" style="overflow:visible">
+            <div class="cd-system-label">THROUGHPUT // BLEED</div>
+            <div class="cd-seven-seg-hero cd-container-break is-pos"
+              style="font-size:3rem">+341<span
+              style="font-size:1rem;color:var(--cd-text-dim)"> K/S</span></div>
+            <div class="cd-mono-data-readout" style="margin-top:6px">
+              digit bleeds past the panel edge, on purpose</div>
+          </div>
+        </div>
+        <p class="cap">Let a big number, glyph, or rule deliberately overflow
+          its panel bounds to defeat the bento grid.</p>
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>

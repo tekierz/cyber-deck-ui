@@ -1,0 +1,383 @@
+/* ============================================================================
+   CYBER-DECK STYLE PACK — token-driven implementation
+   Binding spec: skills/cyber-deck/SKILL.md
+   14 pack items, one class each. Every rule routes through a --cd- token;
+   no hex literals exist outside the :root block below.
+   ========================================================================== */
+
+:root {
+  /* --- ground + surfaces (§7) : one hue family, raised by alpha ----------- */
+  --cd-bg: #0D0E15;
+  --cd-surface-1: rgba(230, 238, 255, 0.03);
+  --cd-surface-2: rgba(230, 238, 255, 0.06);
+  --cd-surface-3: rgba(230, 238, 255, 0.10);
+
+  /* --- text (§8) --------------------------------------------------------- */
+  --cd-text: #E7ECF5;
+  --cd-text-dim: #8A93A6;
+
+  /* --- accents (§7) : orange = alert/emphasis ONLY, red = error ONLY ------ */
+  --cd-orange: #C96A15;
+  --cd-red: #E0322E;
+
+  /* --- semantic hues (§7) : kept apart from brand + alert ----------------- */
+  --cd-pos: #4EAD28;          /* positive / inflow (green family)            */
+  --cd-neg: #D14646;          /* negative / outflow — distinct from --cd-red */
+
+  /* --- chart categorical palette (§7), validated on --cd-bg -------------- */
+  --cd-chart-1: #C96A15;
+  --cd-chart-2: #2492BC;
+  --cd-chart-3: #D14FA6;
+  --cd-chart-4: #4EAD28;
+  --cd-chart-5: #9B78E8;
+
+  /* --- frame / border strokes (§5) --------------------------------------- */
+  --cd-border: rgba(231, 236, 245, 0.14);
+  --cd-frame: rgba(231, 236, 245, 0.34);
+  --cd-frame-hot: var(--cd-orange);
+
+  /* --- glow (§6) : phosphor bloom in accent hue -------------------------- */
+  --cd-glow-orange: rgba(201, 106, 21, 0.55);
+  --cd-glow-text: rgba(231, 236, 245, 0.35);
+  --cd-glow-pos: rgba(78, 173, 40, 0.5);
+
+  /* --- warning stripe (§5) ----------------------------------------------- */
+  --cd-stripe-a: var(--cd-orange);
+  --cd-stripe-b: rgba(13, 14, 21, 0);
+  --cd-stripe-err-a: var(--cd-red);
+
+  /* --- texture layer alphas (§6) : keep ambient far below content -------- */
+  --cd-scanline: rgba(231, 236, 245, 0.06);
+  --cd-layer-ambient: 0.06;
+
+  /* --- geometry ---------------------------------------------------------- */
+  --cd-chamfer: 12px;
+  --cd-stroke: 1px;
+
+  /* --- type voices (§8) : system stacks only, no webfonts ---------------- */
+  --cd-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono",
+    Menlo, Consolas, monospace;
+  --cd-font-display: "Eurostile", "Bahnschrift", "DIN Alternate",
+    "Helvetica Neue Condensed", system-ui, sans-serif;
+  --cd-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ----------------------------------------------------------------------------
+   Chamfered Panel — the default instrument surface (anti-bento baseline).
+   Use for any panel that should read as machined hardware, not a soft card.
+   -------------------------------------------------------------------------- */
+.cd-chamfered-panel {
+  position: relative;
+  background: var(--cd-surface-2);
+  border: var(--cd-stroke) solid var(--cd-border);
+  color: var(--cd-text);
+  padding: 18px 20px;
+  clip-path: polygon(
+    var(--cd-chamfer) 0, 100% 0, 100% calc(100% - var(--cd-chamfer)),
+    calc(100% - var(--cd-chamfer)) 100%, 0 100%, 0 var(--cd-chamfer)
+  );
+}
+
+/* ----------------------------------------------------------------------------
+   Notched Panel — a keyed surface with an edge slot so panels interlock.
+   Use when two panels should key into each other instead of stacking.
+   -------------------------------------------------------------------------- */
+.cd-notched-panel {
+  position: relative;
+  background: var(--cd-surface-2);
+  border: var(--cd-stroke) solid var(--cd-border);
+  color: var(--cd-text);
+  padding: 18px 20px;
+  clip-path: polygon(
+    0 0, 62% 0, 66% 14px, 100% 14px, 100% 100%,
+    0 100%
+  );
+}
+
+/* ----------------------------------------------------------------------------
+   HUD Corner Brackets — thin L-brackets framing a focused instrument.
+   Use to mark a region as an instrument without a full boxed border.
+   -------------------------------------------------------------------------- */
+.cd-hud-corner-brackets {
+  position: relative;
+  padding: 20px 22px;
+  color: var(--cd-text);
+  --_len: 16px;
+  background:
+    linear-gradient(var(--cd-frame), var(--cd-frame)) left top,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) left top,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) right top,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) right top,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) left bottom,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) left bottom,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) right bottom,
+    linear-gradient(var(--cd-frame), var(--cd-frame)) right bottom;
+  background-repeat: no-repeat;
+  background-size:
+    var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len),
+    var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len),
+    var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len),
+    var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len);
+}
+
+/* ----------------------------------------------------------------------------
+   Warning Stripe Border — diagonal EVA hazard striping.
+   Reserve for destructive zones, alert borders, and error states only.
+   -------------------------------------------------------------------------- */
+.cd-warning-stripe-border {
+  position: relative;
+  color: var(--cd-text);
+  background: var(--cd-surface-2);
+  padding: 16px 20px;
+  border: 0;
+  --_stripe: repeating-linear-gradient(
+    45deg,
+    var(--cd-stripe-a) 0 8px,
+    var(--cd-stripe-b) 8px 16px
+  );
+  border-image: var(--_stripe) 6;
+  border-style: solid;
+  border-width: 6px;
+}
+
+/* ----------------------------------------------------------------------------
+   MAGI Status Block — per-subsystem health readout with a state word.
+   States: .is-nominal / .is-syncing / .is-stale / .is-error.
+   -------------------------------------------------------------------------- */
+.cd-magi-status-block {
+  --_state: var(--cd-text-dim);
+  position: relative;
+  display: grid;
+  grid-template-columns: 4px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: var(--cd-surface-2);
+  border: var(--cd-stroke) solid var(--cd-border);
+  padding: 12px 14px;
+  color: var(--cd-text);
+  font-family: var(--cd-font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cd-magi-status-block::before {
+  content: "";
+  align-self: stretch;
+  background: var(--_state);
+}
+.cd-magi-status-block .cd-magi-name {
+  font-size: 0.78rem;
+  color: var(--cd-text-dim);
+}
+.cd-magi-status-block .cd-magi-state {
+  font-size: 0.8rem;
+  color: var(--_state);
+  font-variant-numeric: tabular-nums;
+}
+.cd-magi-status-block.is-nominal { --_state: var(--cd-pos); }
+.cd-magi-status-block.is-syncing { --_state: var(--cd-orange); }
+.cd-magi-status-block.is-stale   { --_state: var(--cd-text-dim); }
+.cd-magi-status-block.is-error {
+  --_state: var(--cd-red);
+  border-image: repeating-linear-gradient(
+    45deg, var(--cd-stripe-err-a) 0 8px, var(--cd-stripe-b) 8px 16px) 4;
+  border-style: solid;
+  border-width: 4px;
+}
+
+/* ----------------------------------------------------------------------------
+   Seven-Seg Hero — the single dominant number on a screen.
+   Oversized tabular readout with phosphor glow that haloes, never blurs.
+   -------------------------------------------------------------------------- */
+.cd-seven-seg-hero {
+  font-family: var(--cd-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--cd-text);
+  /* tight-radius shadows: bloom around the glyph, edges stay crisp */
+  text-shadow:
+    0 0 1px var(--cd-glow-text),
+    0 0 10px var(--cd-glow-orange);
+}
+.cd-seven-seg-hero.is-pos {
+  color: var(--cd-pos);
+  text-shadow: 0 0 1px var(--cd-glow-text), 0 0 10px var(--cd-glow-pos);
+}
+
+/* ----------------------------------------------------------------------------
+   Mono Data Readout — the workhorse value class, applied to every number.
+   tabular-nums so columns don't shimmer when values update.
+   -------------------------------------------------------------------------- */
+.cd-mono-data-readout {
+  font-family: var(--cd-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  color: var(--cd-text);
+}
+.cd-mono-data-readout.is-pos { color: var(--cd-pos); }
+.cd-mono-data-readout.is-neg { color: var(--cd-neg); }
+
+/* ----------------------------------------------------------------------------
+   System Label — terse machine-voiced chrome text.
+   For short labels/captions only, never long prose (§8).
+   -------------------------------------------------------------------------- */
+.cd-system-label {
+  font-family: var(--cd-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--cd-text-dim);
+}
+.cd-system-label.is-hot { color: var(--cd-orange); }
+
+/* ----------------------------------------------------------------------------
+   Leader Line Callout — schematic label with leader line + terminal tick.
+   Use to annotate a value HUD-style instead of a caption under a card.
+   -------------------------------------------------------------------------- */
+.cd-leader-line-callout {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 4px;
+  font-family: var(--cd-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: var(--cd-text-dim);
+}
+.cd-leader-line-callout::before {
+  content: "";
+  width: 34px;
+  height: var(--cd-stroke);
+  background: var(--cd-frame);
+}
+.cd-leader-line-callout::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: var(--cd-stroke);
+  height: 9px;
+  background: var(--cd-frame-hot);
+}
+
+/* ----------------------------------------------------------------------------
+   Arc Gauge — pure-CSS conic dial, the organic counterweight (§3).
+   Drive the value via --cd-gauge-val (0..100).
+   -------------------------------------------------------------------------- */
+.cd-arc-gauge {
+  --cd-gauge-val: 66;
+  --_deg: calc(var(--cd-gauge-val) * 3.6deg);
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, var(--cd-bg) 78%, transparent 79% 100%),
+    conic-gradient(
+      var(--cd-orange) 0 var(--_deg),
+      var(--cd-surface-3) var(--_deg) 360deg
+    );
+}
+.cd-arc-gauge .cd-arc-value {
+  font-family: var(--cd-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  color: var(--cd-text);
+}
+.cd-arc-gauge .cd-arc-unit {
+  font-family: var(--cd-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.6rem;
+  color: var(--cd-text-dim);
+}
+
+/* ----------------------------------------------------------------------------
+   Waveform Strip — pure-CSS bar trace, a live-signal counterweight (§3).
+   -------------------------------------------------------------------------- */
+.cd-waveform-strip {
+  height: 44px;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--cd-chart-2) 0 2px,
+      transparent 2px 6px
+    );
+  clip-path: polygon(
+    0% 60%, 4% 40%, 8% 72%, 12% 30%, 16% 55%, 20% 20%, 24% 64%, 28% 45%,
+    32% 80%, 36% 35%, 40% 58%, 44% 25%, 48% 70%, 52% 42%, 56% 62%, 60% 18%,
+    64% 66%, 68% 38%, 72% 74%, 76% 30%, 80% 60%, 84% 48%, 88% 78%, 92% 34%,
+    96% 56%, 100% 44%, 100% 100%, 0% 100%
+  );
+  opacity: 0.85;
+}
+
+/* ----------------------------------------------------------------------------
+   Scanline Overlay — CRT scanline texture, ≤8% alpha (§6).
+   Never place over body text or data readouts. Apply to a positioned host.
+   -------------------------------------------------------------------------- */
+.cd-scanline-overlay {
+  position: relative;
+}
+.cd-scanline-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--cd-scanline) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* ----------------------------------------------------------------------------
+   Phosphor Glow — CRT accent bloom around a readout or glyph (§6).
+   Tuned so the halo does not blur the glyph edges.
+   -------------------------------------------------------------------------- */
+.cd-phosphor-glow {
+  color: var(--cd-orange);
+  text-shadow:
+    0 0 1px var(--cd-glow-orange),
+    0 0 12px var(--cd-glow-orange);
+}
+
+/* ----------------------------------------------------------------------------
+   Container Break — let an element bleed past its panel edge (§3).
+   An intentional overflow that defeats the bento grid.
+   -------------------------------------------------------------------------- */
+.cd-container-break {
+  position: relative;
+  margin-right: -28px;
+  margin-top: -14px;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   Motion (§4/§6) — transform/opacity only, gated behind reduced-motion.
+   State-change bloom for SYNCING blocks and active-scan indicators only.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cd-magi-status-block.is-syncing::before {
+    animation: cd-pulse 1.4s ease-in-out infinite;
+  }
+  .cd-arc-gauge.is-scanning {
+    animation: cd-sweep 2.2s linear infinite;
+  }
+  @keyframes cd-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes cd-sweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
