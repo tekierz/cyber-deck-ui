@@ -1,0 +1,166 @@
+/* ============================================================================
+   CYBER-DECK STYLE PACK v2 — motion library
+   Every flourish lives inside the one reduced-motion gate below, so a user who
+   opts out gets the fully static (and still intentional) deck. transform /
+   opacity only, except tiny background-position crawls on hazard bars <=12px.
+   Each keyframe set names its MOTIVATION CLASS: what real signal it stands for.
+   Companion: style-pack.css (colors, structure, static frames).
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* --- interaction-feedback : smooth the drawn state changes -------------- */
+  .cd-deck-button,
+  .cd-deck-tabs label {
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .cd-deck-toggle__track,
+  .cd-deck-toggle__thumb { transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease; }
+
+  /* cd-led-pulse — ambient-instrument : a powered pilot LED breathing at rest. */
+  @keyframes cd-led-pulse { 50% { opacity: 0.45; } }
+  .cd-led-pulse,
+  .cd-status-led::before,
+  .cd-magi-status-block.is-nominal::before {
+    animation: cd-led-pulse 2.4s ease-in-out infinite;
+  }
+  .cd-led-pulse--warn,
+  .cd-status-led--warn::before,
+  .cd-status-led--err::before { animation: cd-led-pulse 1.7s ease-in-out infinite; }
+
+  /* cd-blink-status — activity : a busy or error state word blinking. */
+  @keyframes cd-blink-status { 50% { opacity: 0.25; } }
+  .cd-blink-status,
+  .cd-magi-status-block.is-syncing::before,
+  .cd-magi-status-block.is-syncing .cd-magi-status-block__state {
+    animation: cd-blink-status 1s steps(2) infinite;
+  }
+  .cd-blink-status--err,
+  .cd-magi-status-block.is-error::before,
+  .cd-magi-status-block.is-error .cd-magi-status-block__state,
+  .cd-hazard-plate--red .cd-hazard-plate__word {
+    animation: cd-blink-status 1.6s steps(2) infinite;
+  }
+  /* Retro block cursor for the deck-input caret specimen. */
+  .cd-block-caret { animation: cd-blink-status 1.1s steps(2) infinite; }
+
+  /* cd-hazard-crawl — activity : alarm stripes crawl while a fault stands.
+     -45deg stripes with a 28px period repeat every 28/cos(45) = 39.6px in x. */
+  @keyframes cd-hazard-crawl { to { background-position: 39.6px 0; } }
+  .cd-hazard-plate--red::before,
+  .cd-hazard-plate--red::after { animation: cd-hazard-crawl 1.8s linear infinite; }
+
+  /* cd-eq-rise — ambient-instrument : a white energy band rising up a tower. */
+  @keyframes cd-eq-breathe { 50% { opacity: 0.8; } }
+  @keyframes cd-eq-rise {
+    0%, 12% { transform: translateY(100%); }
+    70%, 100% { transform: translateY(-100%); }
+  }
+  .cd-eq-tower { animation: cd-eq-breathe 4.2s ease-in-out infinite; }
+  .cd-eq-tower::after { animation: cd-eq-rise 4.2s ease-in-out infinite; }
+  .cd-eq-tower.is-out { animation-delay: -2.1s; }
+  .cd-eq-tower.is-out::after { animation-delay: -2.1s; }
+
+  /* cd-wire-pulse — choreographed-cycle : a packet travels core -> consensus. */
+  @keyframes cd-wire-flow { to { stroke-dashoffset: -14; } }
+  @keyframes cd-wire-pulse {
+    0%, 8% { stroke-dashoffset: 178; }
+    30% { stroke-dashoffset: -14; }
+    100% { stroke-dashoffset: -14; }
+  }
+  .cd-wire { animation: cd-wire-flow 1.3s linear infinite; }
+  .cd-wire-pulse { animation: cd-wire-pulse 5s linear infinite; }
+
+  /* cd-radar-sweep — choreographed-cycle : a conic sweep rotating on a dial. */
+  @keyframes cd-radar-sweep { to { transform: rotate(360deg); } }
+  .cd-radar-sweep,
+  .cd-arc-gauge.is-scanning .cd-arc-gauge__sweep { animation: cd-radar-sweep 4.5s linear infinite; }
+
+  /* cd-poll-cascade — choreographed-cycle : rows re-poll top-to-bottom. */
+  @keyframes cd-poll-cascade {
+    0%, 88% { opacity: 1; }
+    92% { opacity: 0.3; }
+    96%, 100% { opacity: 1; }
+  }
+  .cd-poll-cascade > * { animation: cd-poll-cascade 7s linear infinite; }
+  .cd-poll-cascade > *:nth-child(1) { animation-delay: 0s; }
+  .cd-poll-cascade > *:nth-child(2) { animation-delay: 0.28s; }
+  .cd-poll-cascade > *:nth-child(3) { animation-delay: 0.56s; }
+  .cd-poll-cascade > *:nth-child(4) { animation-delay: 0.84s; }
+  .cd-poll-cascade > *:nth-child(5) { animation-delay: 1.12s; }
+  .cd-poll-cascade > *:nth-child(6) { animation-delay: 1.40s; }
+  .cd-poll-cascade > *:nth-child(7) { animation-delay: 1.68s; }
+  .cd-poll-cascade > *:nth-child(8) { animation-delay: 1.96s; }
+
+  /* cd-press — interaction-feedback : a physical key-press dip + flash. */
+  .cd-deck-button:active,
+  .cd-deck-tabs label:active { transform: translateY(1px); filter: brightness(1.18); }
+
+  /* cd-modal-in / cd-toast-in — transition : dialog + notice entrances. */
+  @keyframes cd-modal-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes cd-toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .cd-deck-modal { animation: cd-modal-in 140ms ease-out; }
+  .cd-deck-toast { animation: cd-toast-in 180ms ease-out; }
+
+  /* cd-scan-sweep — activity : a bright band sweeps a surface while work runs.
+     Add .cd-scan-sweep to a positioned host; the band rides its ::after. */
+  @keyframes cd-scan-sweep {
+    0% { transform: translateX(-100%); }
+    45%, 100% { transform: translateX(100%); }
+  }
+  .cd-scan-sweep { position: relative; overflow: hidden; }
+  .cd-scan-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--cd-scan-band-ok);
+    transform: translateX(-100%);
+    pointer-events: none;
+    animation: cd-scan-sweep 5s linear infinite;
+  }
+
+  /* cd-boot-char + cd-degauss — transition : power-on reveal then CRT wipe.
+     Each character sets --cd-boot-line and --cd-boot-char index vars so the
+     reveal ripples line-by-line, char-by-char. */
+  @keyframes cd-boot-char { to { opacity: 1; } }
+  @keyframes cd-degauss {
+    35% { opacity: 1; transform: scale(1, 1); }
+    100% { opacity: 0; transform: scale(1, 90); }
+  }
+  .cd-boot-sequence .cd-boot-char {
+    opacity: 0;
+    animation: cd-boot-char 0.01s steps(1) forwards;
+    animation-delay: calc(0.08s + var(--cd-boot-line, 0) * 0.30s + var(--cd-boot-char, 0) * 0.006s);
+  }
+  .cd-boot-sequence__degauss { animation: cd-degauss 0.5s 1.12s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+  /* cd-stream-in — data-arrival : a new row/record draws itself into a list.
+     One-shot; apply to the element as it is inserted. */
+  @keyframes cd-stream-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .cd-stream-in { animation: cd-stream-in 220ms ease-out; }
+
+  /* cd-attention-pulse — attention : two pulses at a changed value, then stop. */
+  @keyframes cd-attention-pulse { 50% { opacity: 0.35; } }
+  .cd-attention-pulse { animation: cd-attention-pulse 0.45s ease-in-out 2; }
+
+  /* cd-count-up — data-arrival : a readout counts to its new value on change.
+     Pure CSS cannot interpolate text; drive it with this 5-line helper and
+     let the digits render through .cd-mono-data-readout / .cd-seven-seg-hero:
+
+       function cdCountUp(el, to, ms = 600) {
+         const from = Number(el.dataset.v || 0), t0 = performance.now();
+         (function step(t){ const k = Math.min(1, (t - t0) / ms);
+           el.textContent = Math.round(from + (to - from) * k).toLocaleString();
+           if (k < 1) requestAnimationFrame(step); else el.dataset.v = to; })(t0);
+       }
+  */
+}

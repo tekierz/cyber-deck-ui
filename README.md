@@ -1,43 +1,70 @@
 # cyber-deck-ui
 
-A Claude Code plugin for building UI that reads as a **cyberpunk /
-retro-future / CRT / EVA-inspired instrument panel** instead of another
-SaaS dashboard — and for getting existing apps there without losing the
-user's intent along the way.
+A Claude Code plugin for building software that looks and feels like a
+**powered-on instrument panel** — cyberpunk / retro-future / CRT /
+EVA-inspired — and for getting whole applications there: navigation,
+tables, forms, and dialogs, not just dashboards.
 
 AI-generated UI drifts toward the same rounded-card bento grid every time.
-This plugin ships a prescriptive design language that prevents that drift,
-a **style pack** of ready-made components implementing it, an **interactive
-local review tool** where you annotate screens and assign pack items to
-specific elements, and four skills that put it all to work.
+This plugin ships a prescriptive design language distilled from a real
+shipped application, a **34-item style pack** implementing it, an in-repo
+**demo app** proving it end to end, an **interactive review tool** where
+you annotate screens and assign pack items to specific elements, and four
+skills that put it all to work.
 
-![Example command-deck screen](docs/screenshots/example-deck.png)
-*Example output — a fictional "GHOSTNET OPS" telemetry deck built in the
-language (source: `docs/examples/command-deck-example.html`).*
+![Demo app — OVERVIEW instrument deck](docs/screenshots/demo-overview.png)
+*The demo app's instrument deck: seven-seg hero with off-segment ghosts,
+MAGI consensus nodes with traveling wire pulses, block meters, dotted-leader
+manifest — all drawn phosphor on a flat near-black ground.*
 
-## How it works
+## The material
 
-- **The `cyber-deck` skill** is the binding design language: layered
-  translucency with a hard WCAG AA floor, anti-bento composition (seven
-  concrete techniques), motivated motion only, NGE/EVA vocabulary, CRT
-  texture with performance rules, validated color + three-voice typography,
-  and a six-step review gate.
-- **The style pack** (`core/assets/style-pack/`) is the language made
-  machine-readable: 14 catalogued items (chamfered panels, MAGI status
-  blocks, seven-seg heroes, leader-line callouts, …) as `pack.json` +
-  token-driven CSS, so Claude pulls proven implementations instead of
-  re-deriving them.
+The language is **flat phosphor, not glass**: an anime screen-graphic
+ground (`#04040A`) where information is drawn in glowing strokes. No
+`backdrop-filter`, no translucent cards, no bevels — depth comes from
+overlapping drawn elements and zero-offset glow halos. Its signature
+skeuomorphism is the **off-ghost**: every lit LED segment, meter block,
+and pilot lamp renders over its faint unlit twin, so the hardware is
+visible even when dark. Color is organized as semantic **voices** (system
+chrome · display+interactive · alarm · status · warm accent) that each
+project binds to its own hues.
+
+## What's in the box
+
+- **The `cyber-deck` skill** — the binding design language: the material
+  ground, materials & skeuomorphism, voice tokens, anti-bento composition,
+  eight motivated motion classes (from ambient instrument loops to
+  choreographed deliberation cycles and boot sequences), a full
+  interactive-controls spec (buttons, inputs, toggles, tabs, modals,
+  toasts, tables, scrollbars, loading/empty states), and a seven-step
+  review gate.
+- **The style pack** (`core/assets/style-pack/`) — 34 catalogued items in
+  `pack.json` with token-driven implementations in `style-pack.css` and
+  the `motion.css` flourish library (every keyframe tagged with its
+  motivation class), rendered in `gallery.html`.
 
 ![Style pack gallery](docs/screenshots/style-pack-gallery.png)
-*The 14 style-pack items (`core/assets/style-pack/gallery.html`).*
+*The style-pack specimen sheet: instruments, controls, and motion.*
 
-- **The review tool** closes the loop with you. A skill captures (or
-  authors) your screens, then launches a local page — stdlib Python server,
-  `127.0.0.1` only, nothing leaves your machine — where you drop pins and
-  regions on the UI, comment on them, tag an intent (`convert / restyle /
-  keep / remove / question`), and assign style-pack items to specific
-  elements. Saving writes `.cyber-deck/annotations.json` in your project;
-  Claude reads it and executes, marking each annotation resolved.
+- **The demo app** (`demo/index.html`) — "HALCYON RELAY CONTROL", a
+  self-contained fictional application: instrument OVERVIEW, sortable
+  LEDGER with row latching and a hazard latch bar, CONSOLE with forms,
+  toggles, modals and toasts, and a live MOTION LAB — behind a skippable
+  CRT boot sequence. Open it straight from the repo:
+
+  ```bash
+  open demo/index.html   # works over file://, zero dependencies
+  ```
+
+![Demo app — CONSOLE forms and dialogs](docs/screenshots/demo-console.png)
+*Forms, toggles, button tiers, and the hazard modal — the language on
+ordinary app surfaces.*
+
+- **The review tool** — a skill captures (or authors) your screens, then
+  launches a local page (stdlib Python, `127.0.0.1` only) where you drop
+  pins and regions, comment, tag an intent, and assign style-pack items to
+  elements. Saving writes `.cyber-deck/annotations.json`; Claude reads it
+  and executes, marking each annotation resolved.
 
 ![Interactive review tool](docs/screenshots/review-tool.png)
 *Annotating a screen: pins, regions, intents, and style-pack assignment.*
@@ -67,8 +94,8 @@ Then reload with `/reload-plugins`.
 | `cyber-deck` | The design language itself. Loaded (automatically) before any UI work in a project that has adopted the aesthetic. |
 | `design-convert` | Re-skin an **existing** project: captures your current screens, opens the review tool for you to annotate and assign pack items, then executes the conversion — tokens first, then per-screen recomposition — until every annotation is resolved. |
 | `design-onboard` | Start a **new** design properly: brief interview, real static-HTML UX mockups built on the style pack, review-tool iteration rounds on the mockups, then the approved design is bound to the project as its design reference. |
-| `make-it-dope` | The maximalist pass: pushes layering, motion, EVA vocabulary, and CRT texture to the ceiling — while holding the contrast, reduced-motion, and performance floors. Before/after screenshots included. |
-| `make-it-better` | The restrained pass: audits a screen against the language and applies only the ~5 highest-leverage subtle fixes (token hygiene, type voices, contrast repairs, motion cleanup) with a minimal diff. |
+| `make-it-dope` | The maximalist pass: pushes materials, motion, EVA vocabulary, and flourishes to the ceiling — while holding the contrast, reduced-motion, and performance floors. Before/after screenshots included. |
+| `make-it-better` | The restrained pass: audits a screen against the language and applies only the ~5 highest-leverage subtle fixes (material repairs, token hygiene, type voices, contrast, motion cleanup) with a minimal diff. |
 
 Run the four workflow skills by name (`/design-convert`, `/design-onboard`,
 `/make-it-dope`, `/make-it-better`). In a repo committed to the aesthetic,
@@ -77,8 +104,9 @@ add a line to your `CLAUDE.md` such as:
 > Load the `cyber-deck` skill before any UI work.
 
 `skills/cyber-deck/references/taxbot9000-example.md` shows the language
-bound to one real application, as a template for writing your own
-project-level binding (which `design-onboard` produces for you).
+bound to the real application it was distilled from, as a template for
+writing your own project-level binding (which `design-onboard` produces
+for you).
 
 ## License
 

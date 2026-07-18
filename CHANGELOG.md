@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.0.0 — 2026-07-18
+
+**Direction re-base (breaking).** The language is now generalized from the
+approved v3 "MAGI DECK" execution of its source application — a flat
+phosphor deck with material/skeuomorphic instrument effects. The earlier
+glass/translucency execution (surface alpha stacks, `backdrop-filter`,
+`#0D0E15` base) is retired and documented as rejected.
+
+- **Core skill rewritten**: flat `#04040A` material ground; a Materials &
+  skeuomorphism section (off-segment/off-block ghosts, zero-offset glow
+  halos, gradient-only textures); voice-token architecture (system /
+  display+interactive / alarm / ok / warm-accent); a full Interactive
+  Controls section so whole applications — forms, tables, dialogs,
+  palettes — wear the language, not just dashboards; motion expanded to
+  eight sanctioned classes including ambient instrument motion,
+  choreographed cycles, interaction feedback, and boot/degauss
+  transitions; review gate gains a materials check.
+- **Style pack v2**: 34 items (was 14) — instruments (annotation-box,
+  band-header, dotted-leader, block-meter, eq-tower, status-led,
+  hazard-plate, magi-node…), controls (deck-button, deck-input,
+  deck-toggle, deck-tabs, deck-modal, deck-toast, deck-table,
+  deck-scrollbar), and motion flourishes; new `motion.css` flourish
+  library, every keyframe tagged with its motivation class.
+- **Demo app** (`demo/index.html`): self-contained fictional application
+  ("HALCYON RELAY CONTROL") with four views — instrument OVERVIEW,
+  sortable/latching LEDGER, forms-and-dialogs CONSOLE, and a live MOTION
+  LAB — plus a skippable boot sequence. Works over `file://`.
+- Worked-example reference updated to the current v3 MAGI-DECK binding.
+- `docs/examples/command-deck-example.html` removed — superseded by the
+  demo (its composition lives on as the OVERVIEW view).
+- README rebuilt around the demo; screenshots recaptured.
+
 ## 1.1.0 — 2026-07-16
 
 - **Four new skills**: `design-convert` (annotate an existing app in the

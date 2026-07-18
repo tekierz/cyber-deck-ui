@@ -1,77 +1,150 @@
 /* ============================================================================
-   CYBER-DECK STYLE PACK — token-driven implementation
-   Binding spec: skills/cyber-deck/SKILL.md
-   14 pack items, one class each. Every rule routes through a --cd- token;
-   no hex literals exist outside the :root block below.
+   CYBER-DECK STYLE PACK v2 — flat phosphor deck
+   Binding material: TaxBot9000 "MAGI DECK". Opaque near-black plates, drawn
+   strokes, zero-offset glow halos, and off-ghost underlays — NO translucency,
+   NO backdrop-filter, NO bevels. 34 pack items, one class family each.
+
+   RULES ENFORCED IN THIS FILE:
+   - Every hex/rgba color literal lives in the :root block below. Nothing
+     outside :root uses a raw color — only var(), currentColor, transparent.
+   - ALL motion (keyframes, animation, transition) lives in motion.css. The
+     static state here must already look intentional on its own.
    ========================================================================== */
 
 :root {
-  /* --- ground + surfaces (§7) : one hue family, raised by alpha ----------- */
-  --cd-bg: #0D0E15;
-  --cd-surface-1: rgba(230, 238, 255, 0.03);
-  --cd-surface-2: rgba(230, 238, 255, 0.06);
-  --cd-surface-3: rgba(230, 238, 255, 0.10);
+  color-scheme: dark;
 
-  /* --- text (§8) --------------------------------------------------------- */
-  --cd-text: #E7ECF5;
-  --cd-text-dim: #8A93A6;
+  /* --- ground ------------------------------------------------------------- */
+  --cd-bg: #04040A;
 
-  /* --- accents (§7) : orange = alert/emphasis ONLY, red = error ONLY ------ */
-  --cd-orange: #C96A15;
-  --cd-red: #E0322E;
+  /* --- voice : system / chrome hue (purple) ------------------------------- */
+  --cd-voice: #B18CFF;
+  --cd-voice-hi: #D0B5FF;
+  --cd-voice-dim: #4A3D7A;
+  --cd-voice-ghost: rgba(177, 140, 255, 0.10);
+  --cd-voice-rule: rgba(177, 140, 255, 0.30);
+  --cd-voice-hairline: rgba(177, 140, 255, 0.14);
+  --cd-voice-hover: rgba(177, 140, 255, 0.08);
+  --cd-voice-surface: rgba(5, 4, 12, 0.82);
 
-  /* --- semantic hues (§7) : kept apart from brand + alert ----------------- */
-  --cd-pos: #4EAD28;          /* positive / inflow (green family)            */
-  --cd-neg: #D14646;          /* negative / outflow — distinct from --cd-red */
+  /* --- display : readouts + interactive hue (cyan) ------------------------ */
+  --cd-display: #39D7FF;
+  --cd-display-hi: #7AE4FF;
+  --cd-display-dim: #0E5A73;
+  --cd-display-hover: rgba(57, 215, 255, 0.10);
+  --cd-display-ghost: rgba(57, 215, 255, 0.18);
 
-  /* --- chart categorical palette (§7), validated on --cd-bg -------------- */
+  /* --- alarm / ok / amber ------------------------------------------------- */
+  --cd-alarm: #FF2B2B;
+  --cd-alarm-surface: rgba(40, 4, 4, 0.5);
+  --cd-hazard-dark: #5A0F0F;
+  --cd-ok: #4DFF7C;
+  --cd-ok-surface: rgba(4, 40, 14, 0.4);
+  --cd-hazard-green-dark: #0B5A22;
+  --cd-amber: #FFB000;
+  --cd-amber-hi: #FFD24A;
+  --cd-amber-dim: #7A5A08;
+
+  /* --- semantic pos / neg : kept distinct from alarm ---------------------- */
+  --cd-pos: #56D168;
+  --cd-neg: #FF5C49;
+
+  /* --- chart categoricals (unchanged, validated on ground) ---------------- */
   --cd-chart-1: #C96A15;
   --cd-chart-2: #2492BC;
   --cd-chart-3: #D14FA6;
   --cd-chart-4: #4EAD28;
   --cd-chart-5: #9B78E8;
 
-  /* --- frame / border strokes (§5) --------------------------------------- */
-  --cd-border: rgba(231, 236, 245, 0.14);
-  --cd-frame: rgba(231, 236, 245, 0.34);
-  --cd-frame-hot: var(--cd-orange);
+  /* --- ink : three-step text ---------------------------------------------- */
+  --cd-ink: #DDE3F0;
+  --cd-ink-dim: #9793B3;
+  --cd-ink-faint: #565270;
+  --cd-black: #000000;
+  --cd-white-flash: #FFFFFF;
 
-  /* --- glow (§6) : phosphor bloom in accent hue -------------------------- */
-  --cd-glow-orange: rgba(201, 106, 21, 0.55);
-  --cd-glow-text: rgba(231, 236, 245, 0.35);
-  --cd-glow-pos: rgba(78, 173, 40, 0.5);
+  /* --- off / ghost segment alphas (the signature underlay) ---------------- */
+  --cd-seg-off: rgba(57, 215, 255, 0.08);
+  --cd-seg-off-red: rgba(255, 43, 43, 0.08);
+  --cd-seg-off-green: rgba(77, 255, 124, 0.08);
+  --cd-block-ghost: rgba(177, 140, 255, 0.16);
+  --cd-eq-band: rgba(255, 255, 255, 0.22);
 
-  /* --- warning stripe (§5) ----------------------------------------------- */
-  --cd-stripe-a: var(--cd-orange);
-  --cd-stripe-b: rgba(13, 14, 21, 0);
-  --cd-stripe-err-a: var(--cd-red);
+  /* --- texture alphas : gradients only, sit far below content ------------- */
+  --cd-scanline: rgba(0, 0, 0, 0.08);
+  --cd-vignette: rgba(0, 0, 0, 0.08);
+  --cd-modal-backdrop: rgba(0, 0, 0, 0.72);
 
-  /* --- texture layer alphas (§6) : keep ambient far below content -------- */
-  --cd-scanline: rgba(231, 236, 245, 0.06);
-  --cd-layer-ambient: 0.06;
+  /* --- glow : zero-offset halos only -------------------------------------- */
+  --cd-glow-display-text: 0 0 8px rgba(57, 215, 255, 0.60), 0 0 22px rgba(57, 215, 255, 0.25);
+  --cd-glow-voice-text: 0 0 8px rgba(177, 140, 255, 0.65), 0 0 26px rgba(177, 140, 255, 0.28);
+  --cd-glow-ok-text: 0 0 8px rgba(77, 255, 124, 0.60), 0 0 22px rgba(77, 255, 124, 0.25);
+  --cd-glow-alarm-text: 0 0 8px rgba(255, 43, 43, 0.70), 0 0 26px rgba(255, 43, 43, 0.35);
+  --cd-glow-amber-text: 0 0 8px rgba(255, 176, 0, 0.60), 0 0 22px rgba(255, 176, 0, 0.25);
+  --cd-glow-display-seg: drop-shadow(0 0 4px rgba(57, 215, 255, 0.65)) drop-shadow(0 0 16px rgba(57, 215, 255, 0.28));
+  --cd-glow-voice-seg: drop-shadow(0 0 4px rgba(177, 140, 255, 0.60)) drop-shadow(0 0 16px rgba(177, 140, 255, 0.26));
+  --cd-glow-ok-seg: drop-shadow(0 0 4px rgba(77, 255, 124, 0.60)) drop-shadow(0 0 14px rgba(77, 255, 124, 0.25));
+  --cd-glow-alarm-seg: drop-shadow(0 0 4px rgba(255, 43, 43, 0.65)) drop-shadow(0 0 16px rgba(255, 43, 43, 0.30));
+  --cd-glow-voice-box: 0 0 10px rgba(177, 140, 255, 0.18), inset 0 0 14px rgba(177, 140, 255, 0.05);
+  --cd-glow-display-box: 0 0 10px rgba(57, 215, 255, 0.18), inset 0 0 14px rgba(57, 215, 255, 0.05);
+  --cd-glow-active: 0 0 12px rgba(57, 215, 255, 0.50);
+  --cd-glow-boot-line: 0 0 40px 8px rgba(255, 255, 255, 0.50), 0 0 120px 40px rgba(57, 215, 255, 0.40);
 
-  /* --- geometry ---------------------------------------------------------- */
+  /* --- hazard stripes : diagonal caution gradients ------------------------ */
+  --cd-hazard-stripe-red: repeating-linear-gradient(-45deg, var(--cd-alarm) 0 14px, var(--cd-hazard-dark) 14px 28px);
+  --cd-hazard-stripe-green: repeating-linear-gradient(-45deg, var(--cd-ok) 0 14px, var(--cd-hazard-green-dark) 14px 28px);
+  --cd-hazard-stripe-amber: repeating-linear-gradient(-45deg, var(--cd-amber) 0 14px, var(--cd-amber-dim) 14px 28px);
+
+  /* --- composed gradient textures ----------------------------------------- */
+  --cd-scanline-tex: repeating-linear-gradient(0deg, var(--cd-scanline) 0 1px, transparent 1px 3px);
+  --cd-vignette-tex: radial-gradient(130% 100% at 50% 40%, transparent 60%, var(--cd-vignette) 100%);
+  --cd-vu-chassis: repeating-linear-gradient(to top, var(--cd-voice-hover) 0 1px, transparent 1px 12px);
+  --cd-eq-rise-band: linear-gradient(to top, transparent 20%, var(--cd-eq-band) 48%, transparent 72%);
+  --cd-scan-band-ok: linear-gradient(90deg, transparent 30%, var(--cd-ok-surface) 50%, transparent 70%);
+  --cd-radar-cone: conic-gradient(from 0deg, var(--cd-display-hover), transparent 32%);
+
+  /* --- geometry ----------------------------------------------------------- */
   --cd-chamfer: 12px;
   --cd-stroke: 1px;
+  --cd-radius: 4px;
 
-  /* --- type voices (§8) : system stacks only, no webfonts ---------------- */
-  --cd-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono",
-    Menlo, Consolas, monospace;
-  --cd-font-display: "Eurostile", "Bahnschrift", "DIN Alternate",
-    "Helvetica Neue Condensed", system-ui, sans-serif;
+  /* --- type voices : system stacks only (§11) ----------------------------- */
+  --cd-font-mono: ui-monospace, "JetBrains Mono", "SF Mono", "Cascadia Mono",
+    "Roboto Mono", Menlo, Consolas, monospace;
+  --cd-font-display: "Avenir Next Condensed", "Saira Condensed", "Arial Narrow",
+    "Bahnschrift", "DIN Condensed", system-ui, sans-serif;
   --cd-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* ============================================================================
+   GLOBAL ADOPTION RULES — the two page-wide signatures of the language.
+   Deliberately global: adopting projects inherit them by including this file;
+   scope them to a container if you need the deck to coexist with another theme.
+   ========================================================================== */
+
+::selection {
+  background: var(--cd-display);
+  color: var(--cd-bg);
+}
+:focus-visible {
+  outline: 2px solid var(--cd-display);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   INSTRUMENTS
+   ========================================================================== */
+
 /* ----------------------------------------------------------------------------
-   Chamfered Panel — the default instrument surface (anti-bento baseline).
-   Use for any panel that should read as machined hardware, not a soft card.
+   Chamfered Panel [surface] — the default instrument plate.
+   Opaque ground plate with clip-path corner chamfers and a voice-dim stroke.
    -------------------------------------------------------------------------- */
 .cd-chamfered-panel {
   position: relative;
-  background: var(--cd-surface-2);
-  border: var(--cd-stroke) solid var(--cd-border);
-  color: var(--cd-text);
-  padding: 18px 20px;
+  background: var(--cd-bg);
+  border: var(--cd-stroke) solid var(--cd-voice-dim);
+  color: var(--cd-ink);
+  padding: 16px 18px;
   clip-path: polygon(
     var(--cd-chamfer) 0, 100% 0, 100% calc(100% - var(--cd-chamfer)),
     calc(100% - var(--cd-chamfer)) 100%, 0 100%, 0 var(--cd-chamfer)
@@ -79,39 +152,36 @@
 }
 
 /* ----------------------------------------------------------------------------
-   Notched Panel — a keyed surface with an edge slot so panels interlock.
+   Notched Panel [surface] — keyed plate with an edge slot so panels interlock.
    Use when two panels should key into each other instead of stacking.
    -------------------------------------------------------------------------- */
 .cd-notched-panel {
   position: relative;
-  background: var(--cd-surface-2);
-  border: var(--cd-stroke) solid var(--cd-border);
-  color: var(--cd-text);
-  padding: 18px 20px;
-  clip-path: polygon(
-    0 0, 62% 0, 66% 14px, 100% 14px, 100% 100%,
-    0 100%
-  );
+  background: var(--cd-bg);
+  border: var(--cd-stroke) solid var(--cd-voice-dim);
+  color: var(--cd-ink);
+  padding: 16px 18px;
+  clip-path: polygon(0 0, 62% 0, 66% 14px, 100% 14px, 100% 100%, 0 100%);
 }
 
 /* ----------------------------------------------------------------------------
-   HUD Corner Brackets — thin L-brackets framing a focused instrument.
-   Use to mark a region as an instrument without a full boxed border.
+   HUD Corner Brackets [frame] — thin L-brackets marking a live-target region.
+   Drawn as eight positioned gradient strokes; no full boxed border.
    -------------------------------------------------------------------------- */
 .cd-hud-corner-brackets {
   position: relative;
-  padding: 20px 22px;
-  color: var(--cd-text);
+  padding: 18px 20px;
+  color: var(--cd-ink);
   --_len: 16px;
   background:
-    linear-gradient(var(--cd-frame), var(--cd-frame)) left top,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) left top,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) right top,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) right top,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) left bottom,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) left bottom,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) right bottom,
-    linear-gradient(var(--cd-frame), var(--cd-frame)) right bottom;
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) left top,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) left top,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) right top,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) right top,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) left bottom,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) left bottom,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) right bottom,
+    linear-gradient(var(--cd-voice-rule), var(--cd-voice-rule)) right bottom;
   background-repeat: no-repeat;
   background-size:
     var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len),
@@ -119,124 +189,139 @@
     var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len),
     var(--_len) var(--cd-stroke), var(--cd-stroke) var(--_len);
 }
+.cd-hud-corner-brackets.is-hot {
+  background-image:
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display)),
+    linear-gradient(var(--cd-display), var(--cd-display));
+}
 
 /* ----------------------------------------------------------------------------
-   Warning Stripe Border — diagonal EVA hazard striping.
-   Reserve for destructive zones, alert borders, and error states only.
+   Warning Stripe Border [frame] — diagonal amber caution striping.
+   Reserve for destructive zones and caution states. Red hazard is escalation.
    -------------------------------------------------------------------------- */
 .cd-warning-stripe-border {
   position: relative;
-  color: var(--cd-text);
-  background: var(--cd-surface-2);
-  padding: 16px 20px;
-  border: 0;
-  --_stripe: repeating-linear-gradient(
-    45deg,
-    var(--cd-stripe-a) 0 8px,
-    var(--cd-stripe-b) 8px 16px
-  );
-  border-image: var(--_stripe) 6;
+  color: var(--cd-ink);
+  background: var(--cd-bg);
+  padding: 14px 18px;
   border-style: solid;
   border-width: 6px;
+  border-image: var(--cd-hazard-stripe-amber) 6;
 }
+.cd-warning-stripe-border.is-alarm { border-image: var(--cd-hazard-stripe-red) 6; }
 
 /* ----------------------------------------------------------------------------
-   MAGI Status Block — per-subsystem health readout with a state word.
+   MAGI Status Block [status] — per-subsystem health with a state word + LED.
    States: .is-nominal / .is-syncing / .is-stale / .is-error.
    -------------------------------------------------------------------------- */
 .cd-magi-status-block {
-  --_state: var(--cd-text-dim);
+  --_state: var(--cd-ink-dim);
   position: relative;
   display: grid;
-  grid-template-columns: 4px 1fr auto;
-  gap: 12px;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
   align-items: center;
-  background: var(--cd-surface-2);
-  border: var(--cd-stroke) solid var(--cd-border);
-  padding: 12px 14px;
-  color: var(--cd-text);
-  font-family: var(--cd-font-display);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  background: var(--cd-bg);
+  border: var(--cd-stroke) solid var(--cd-voice-dim);
+  padding: 10px 12px;
+  color: var(--cd-ink);
 }
 .cd-magi-status-block::before {
   content: "";
-  align-self: stretch;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: var(--_state);
+  box-shadow: 0 0 8px var(--_state);
 }
-.cd-magi-status-block .cd-magi-name {
-  font-size: 0.78rem;
-  color: var(--cd-text-dim);
+.cd-magi-status-block__name {
+  font-family: var(--cd-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--cd-ink-dim);
 }
-.cd-magi-status-block .cd-magi-state {
-  font-size: 0.8rem;
-  color: var(--_state);
+.cd-magi-status-block__state {
+  font-family: var(--cd-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
+  color: var(--_state);
 }
-.cd-magi-status-block.is-nominal { --_state: var(--cd-pos); }
-.cd-magi-status-block.is-syncing { --_state: var(--cd-orange); }
-.cd-magi-status-block.is-stale   { --_state: var(--cd-text-dim); }
+.cd-magi-status-block.is-nominal { --_state: var(--cd-ok); }
+.cd-magi-status-block.is-syncing { --_state: var(--cd-amber); }
+.cd-magi-status-block.is-stale   { --_state: var(--cd-ink-dim); }
 .cd-magi-status-block.is-error {
-  --_state: var(--cd-red);
-  border-image: repeating-linear-gradient(
-    45deg, var(--cd-stripe-err-a) 0 8px, var(--cd-stripe-b) 8px 16px) 4;
-  border-style: solid;
-  border-width: 4px;
+  --_state: var(--cd-alarm);
+  border-color: var(--cd-alarm);
+  background: var(--cd-alarm-surface);
 }
 
 /* ----------------------------------------------------------------------------
-   Seven-Seg Hero — the single dominant number on a screen.
-   Oversized tabular readout with phosphor glow that haloes, never blurs.
+   Seven-Seg Hero [readout] — the single dominant number on a screen.
+   Lit digits over their faint unlit twin: set data-ghost to an all-8 mask
+   (e.g. data-ghost="8,888.88"). Glow haloes the glyphs, never blurs them.
    -------------------------------------------------------------------------- */
 .cd-seven-seg-hero {
+  position: relative;
+  display: inline-block;
   font-family: var(--cd-font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(2.6rem, 7vw, 4.5rem);
-  font-weight: 600;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  font-weight: 700;
   line-height: 0.95;
-  letter-spacing: 0.02em;
-  color: var(--cd-text);
-  /* tight-radius shadows: bloom around the glyph, edges stay crisp */
-  text-shadow:
-    0 0 1px var(--cd-glow-text),
-    0 0 10px var(--cd-glow-orange);
+  letter-spacing: 0.06em;
+  color: var(--cd-display);
+  filter: var(--cd-glow-display-seg);
 }
-.cd-seven-seg-hero.is-pos {
-  color: var(--cd-pos);
-  text-shadow: 0 0 1px var(--cd-glow-text), 0 0 10px var(--cd-glow-pos);
+.cd-seven-seg-hero::before {
+  content: attr(data-ghost);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--cd-seg-off);
+  pointer-events: none;
 }
+.cd-seven-seg-hero.is-ok { color: var(--cd-ok); filter: var(--cd-glow-ok-seg); }
+.cd-seven-seg-hero.is-ok::before { color: var(--cd-seg-off-green); }
+.cd-seven-seg-hero.is-alarm { color: var(--cd-alarm); filter: var(--cd-glow-alarm-seg); }
+.cd-seven-seg-hero.is-alarm::before { color: var(--cd-seg-off-red); }
 
 /* ----------------------------------------------------------------------------
-   Mono Data Readout — the workhorse value class, applied to every number.
-   tabular-nums so columns don't shimmer when values update.
+   Mono Data Readout [readout] — the workhorse value class on every number.
+   tabular-nums so columns never shimmer when values update.
    -------------------------------------------------------------------------- */
 .cd-mono-data-readout {
   font-family: var(--cd-font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.95rem;
   letter-spacing: 0.01em;
-  color: var(--cd-text);
+  color: var(--cd-ink);
 }
 .cd-mono-data-readout.is-pos { color: var(--cd-pos); }
 .cd-mono-data-readout.is-neg { color: var(--cd-neg); }
 
 /* ----------------------------------------------------------------------------
-   System Label — terse machine-voiced chrome text.
-   For short labels/captions only, never long prose (§8).
+   System Label [type] — terse machine-voiced chrome text (short labels only).
    -------------------------------------------------------------------------- */
 .cd-system-label {
-  font-family: var(--cd-font-display);
+  font-family: var(--cd-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--cd-text-dim);
+  font-size: 0.66rem;
+  color: var(--cd-voice);
 }
-.cd-system-label.is-hot { color: var(--cd-orange); }
+.cd-system-label.is-dim { color: var(--cd-ink-dim); }
+.cd-system-label.is-hot { color: var(--cd-display); }
 
 /* ----------------------------------------------------------------------------
-   Leader Line Callout — schematic label with leader line + terminal tick.
-   Use to annotate a value HUD-style instead of a caption under a card.
+   Leader Line Callout [annotation] — schematic label + leader line + tick.
+   HUD-style annotation instead of a caption under a card.
    -------------------------------------------------------------------------- */
 .cd-leader-line-callout {
   position: relative;
@@ -244,17 +329,17 @@
   align-items: center;
   gap: 10px;
   padding-left: 4px;
-  font-family: var(--cd-font-display);
+  font-family: var(--cd-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.68rem;
-  color: var(--cd-text-dim);
+  font-size: 0.64rem;
+  color: var(--cd-ink-dim);
 }
 .cd-leader-line-callout::before {
   content: "";
   width: 34px;
   height: var(--cd-stroke);
-  background: var(--cd-frame);
+  background: var(--cd-voice-rule);
 }
 .cd-leader-line-callout::after {
   content: "";
@@ -262,12 +347,12 @@
   left: 0;
   width: var(--cd-stroke);
   height: 9px;
-  background: var(--cd-frame-hot);
+  background: var(--cd-display);
 }
 
 /* ----------------------------------------------------------------------------
-   Arc Gauge — pure-CSS conic dial, the organic counterweight (§3).
-   Drive the value via --cd-gauge-val (0..100).
+   Arc Gauge [organic] — pure-CSS conic dial, the non-rectilinear counterweight.
+   Drive value via --cd-gauge-val (0..100). Add .is-scanning for a radar sweep.
    -------------------------------------------------------------------------- */
 .cd-arc-gauge {
   --cd-gauge-val: 66;
@@ -281,77 +366,360 @@
   background:
     radial-gradient(closest-side, var(--cd-bg) 78%, transparent 79% 100%),
     conic-gradient(
-      var(--cd-orange) 0 var(--_deg),
-      var(--cd-surface-3) var(--_deg) 360deg
+      var(--cd-display) 0 var(--_deg),
+      var(--cd-display-ghost) var(--_deg) 360deg
     );
 }
-.cd-arc-gauge .cd-arc-value {
+.cd-arc-gauge__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cd-radar-cone);
+  -webkit-mask: radial-gradient(closest-side, transparent 78%, var(--cd-black) 79%);
+  mask: radial-gradient(closest-side, transparent 78%, var(--cd-black) 79%);
+  pointer-events: none;
+}
+.cd-arc-gauge__value {
   font-family: var(--cd-font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 1.6rem;
-  color: var(--cd-text);
+  color: var(--cd-display);
+  text-shadow: var(--cd-glow-display-text);
 }
-.cd-arc-gauge .cd-arc-unit {
-  font-family: var(--cd-font-display);
+.cd-arc-gauge__unit {
+  font-family: var(--cd-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.6rem;
-  color: var(--cd-text-dim);
+  font-size: 0.56rem;
+  color: var(--cd-ink-dim);
 }
 
 /* ----------------------------------------------------------------------------
-   Waveform Strip — pure-CSS bar trace, a live-signal counterweight (§3).
+   Waveform Strip [organic] — pure-CSS bar trace, a live-signal counterweight.
    -------------------------------------------------------------------------- */
 .cd-waveform-strip {
   height: 44px;
   width: 100%;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      var(--cd-chart-2) 0 2px,
-      transparent 2px 6px
-    );
+  background: repeating-linear-gradient(90deg, var(--cd-chart-2) 0 2px, transparent 2px 6px);
+  filter: drop-shadow(0 0 4px var(--cd-chart-2));
   clip-path: polygon(
     0% 60%, 4% 40%, 8% 72%, 12% 30%, 16% 55%, 20% 20%, 24% 64%, 28% 45%,
     32% 80%, 36% 35%, 40% 58%, 44% 25%, 48% 70%, 52% 42%, 56% 62%, 60% 18%,
     64% 66%, 68% 38%, 72% 74%, 76% 30%, 80% 60%, 84% 48%, 88% 78%, 92% 34%,
     96% 56%, 100% 44%, 100% 100%, 0% 100%
   );
-  opacity: 0.85;
 }
 
 /* ----------------------------------------------------------------------------
-   Scanline Overlay — CRT scanline texture, ≤8% alpha (§6).
-   Never place over body text or data readouts. Apply to a positioned host.
+   Annotation Box [surface] — voice-framed info card with kv rows.
+   Condensed title over mono key/value rows; inset + outset voice glow.
    -------------------------------------------------------------------------- */
-.cd-scanline-overlay {
-  position: relative;
+.cd-annotation-box {
+  border: var(--cd-stroke) solid var(--cd-voice);
+  border-radius: var(--cd-radius);
+  padding: 8px 12px;
+  background: var(--cd-voice-surface);
+  box-shadow: var(--cd-glow-voice-box);
+  color: var(--cd-voice);
 }
+.cd-annotation-box__title {
+  font-family: var(--cd-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cd-voice);
+}
+.cd-annotation-box__row {
+  margin-top: 2px;
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--cd-voice);
+}
+.cd-annotation-box__value { color: var(--cd-voice-hi); }
+
+/* ----------------------------------------------------------------------------
+   Band Header [type] — section header: index tag + condensed title over rule.
+   -------------------------------------------------------------------------- */
+.cd-band-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 26px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--cd-voice-dim);
+}
+.cd-band-header__tag {
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--cd-voice);
+}
+.cd-band-header__title {
+  margin: 0;
+  font-family: var(--cd-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cd-display);
+}
+.cd-band-header__aux {
+  margin-left: auto;
+  font-family: var(--cd-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-align: right;
+  color: var(--cd-ink-faint);
+}
+
+/* ----------------------------------------------------------------------------
+   Dotted Leader [annotation] — flex row with a dotted baseline leader.
+   The translateY(-3px) drops the dotted rule onto the text baseline.
+   -------------------------------------------------------------------------- */
+.cd-dotted-leader {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--cd-ink-dim);
+}
+.cd-dotted-leader__lead {
+  flex: 1;
+  min-width: 12px;
+  transform: translateY(-3px);
+  border-bottom: 1px dotted var(--cd-voice-rule);
+}
+.cd-dotted-leader__value {
+  color: var(--cd-voice-hi);
+  text-align: right;
+}
+.cd-dotted-leader__value.is-ok { color: var(--cd-ok); }
+
+/* ----------------------------------------------------------------------------
+   Block Meter [readout] — a row of ghost cells lit via --cd-fill + bloom.
+   currentColor drives both the fill and its halo; set color per tone.
+   -------------------------------------------------------------------------- */
+.cd-block-meter {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--cd-display);
+}
+.cd-block-meter__cell {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  background: var(--cd-block-ghost);
+}
+.cd-block-meter__cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--cd-fill, 100%);
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+}
+.cd-block-meter.is-out { color: var(--cd-neg); }
+.cd-block-meter.is-in { color: var(--cd-pos); }
+
+/* ----------------------------------------------------------------------------
+   EQ Tower [organic] — stacked ghost segments filled bottom-up, VU chassis.
+   Mark lit segments with .is-on; currentColor sets the lit hue + bloom.
+   -------------------------------------------------------------------------- */
+.cd-eq-tower {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 30px;
+  padding: 6px 5px;
+  overflow: hidden;
+  background: var(--cd-vu-chassis);
+  color: var(--cd-pos);
+}
+.cd-eq-tower.is-out { color: var(--cd-neg); }
+.cd-eq-tower__seg {
+  height: 10px;
+  background: var(--cd-block-ghost);
+}
+.cd-eq-tower__seg.is-on {
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+}
+.cd-eq-tower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cd-eq-rise-band);
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Status LED [status] — a round currentColor pilot dot with a state word.
+   Variants: .cd-status-led--ok / --warn / --err.
+   -------------------------------------------------------------------------- */
+.cd-status-led {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cd-ink-dim);
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.cd-status-led::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.cd-status-led--ok { color: var(--cd-ok); }
+.cd-status-led--warn { color: var(--cd-amber); }
+.cd-status-led--err { color: var(--cd-alarm); }
+
+/* ----------------------------------------------------------------------------
+   Hazard Plate [status] — full-width alert plate with stripe pseudo-bars.
+   --red = active fault (stripes crawl in motion.css); --green = resolved.
+   -------------------------------------------------------------------------- */
+.cd-hazard-plate {
+  position: relative;
+  margin: 8px 0;
+  padding: 26px 22px;
+  text-align: center;
+}
+.cd-hazard-plate::before,
+.cd-hazard-plate::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 10px;
+}
+.cd-hazard-plate::before { top: 0; }
+.cd-hazard-plate::after { bottom: 0; }
+.cd-hazard-plate--red { background: var(--cd-alarm-surface); }
+.cd-hazard-plate--green { background: var(--cd-ok-surface); }
+.cd-hazard-plate--red::before,
+.cd-hazard-plate--red::after { background: var(--cd-hazard-stripe-red); }
+.cd-hazard-plate--green::before,
+.cd-hazard-plate--green::after { background: var(--cd-hazard-stripe-green); }
+.cd-hazard-plate__word {
+  font-family: var(--cd-font-display);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.cd-hazard-plate--red .cd-hazard-plate__word { color: var(--cd-alarm); }
+.cd-hazard-plate--green .cd-hazard-plate__word { color: var(--cd-ok); }
+.cd-hazard-plate__code {
+  margin-top: 8px;
+  color: var(--cd-ink);
+  font-family: var(--cd-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+/* ----------------------------------------------------------------------------
+   MAGI Node [status] — chamfered hex plate for a deliberation/consensus node.
+   Variants: .is-alert (red) / .is-standby (dim) / .is-consensus (bright).
+   -------------------------------------------------------------------------- */
+.cd-magi-node {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 110px;
+  height: 68px;
+  clip-path: polygon(18% 0, 82% 0, 100% 30%, 100% 70%, 82% 100%, 18% 100%, 0 70%, 0 30%);
+  border: 2px solid var(--cd-voice);
+  background: var(--cd-bg);
+  box-shadow: var(--cd-glow-voice-box);
+  color: var(--cd-voice);
+  text-align: center;
+}
+.cd-magi-node__role {
+  font-family: var(--cd-font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.cd-magi-node__state {
+  font-family: var(--cd-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--cd-ok);
+}
+.cd-magi-node__ack {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+.cd-magi-node.is-consensus { border-color: var(--cd-voice-hi); }
+.cd-magi-node.is-alert {
+  border-color: var(--cd-alarm);
+  background: var(--cd-alarm-surface);
+  color: var(--cd-alarm);
+}
+.cd-magi-node.is-alert .cd-magi-node__state { color: var(--cd-alarm); }
+.cd-magi-node.is-standby {
+  border-color: var(--cd-voice-dim);
+  box-shadow: none;
+  color: var(--cd-ink-faint);
+}
+.cd-magi-node.is-standby .cd-magi-node__state { color: var(--cd-ink-faint); }
+
+/* ============================================================================
+   TEXTURE
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   Scanline Overlay [texture] — 1px-on/2px-off CRT lines at 8% black.
+   Its companion is the vignette (add .cd-scanline-overlay--vignette). Apply to
+   a positioned host; never over body text or data readouts.
+   -------------------------------------------------------------------------- */
+.cd-scanline-overlay { position: relative; }
 .cd-scanline-overlay::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    var(--cd-scanline) 0 1px,
-    transparent 1px 3px
-  );
+  background: var(--cd-scanline-tex);
+}
+.cd-scanline-overlay--vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--cd-vignette-tex);
 }
 
 /* ----------------------------------------------------------------------------
-   Phosphor Glow — CRT accent bloom around a readout or glyph (§6).
-   Tuned so the halo does not blur the glyph edges.
+   Phosphor Glow [texture] — a zero-offset CRT bloom around a glyph or readout.
+   Variants recolor the halo: --voice / --alarm.
    -------------------------------------------------------------------------- */
 .cd-phosphor-glow {
-  color: var(--cd-orange);
-  text-shadow:
-    0 0 1px var(--cd-glow-orange),
-    0 0 12px var(--cd-glow-orange);
+  color: var(--cd-display);
+  text-shadow: var(--cd-glow-display-text);
 }
+.cd-phosphor-glow--voice { color: var(--cd-voice); text-shadow: var(--cd-glow-voice-text); }
+.cd-phosphor-glow--alarm { color: var(--cd-alarm); text-shadow: var(--cd-glow-alarm-text); }
 
 /* ----------------------------------------------------------------------------
-   Container Break — let an element bleed past its panel edge (§3).
+   Container Break [texture] — let an element bleed past its panel edge.
    An intentional overflow that defeats the bento grid.
    -------------------------------------------------------------------------- */
 .cd-container-break {
@@ -361,23 +729,357 @@
   z-index: 1;
 }
 
+/* ============================================================================
+   CONTROLS
+   ========================================================================== */
+
 /* ----------------------------------------------------------------------------
-   Motion (§4/§6) — transform/opacity only, gated behind reduced-motion.
-   State-change bloom for SYNCING blocks and active-scan indicators only.
+   Deck Button [control] — mono caps, transparent plate, drawn 1px border.
+   Variants: default (display), --dim, --destructive. Press lives in motion.css.
    -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .cd-magi-status-block.is-syncing::before {
-    animation: cd-pulse 1.4s ease-in-out infinite;
-  }
-  .cd-arc-gauge.is-scanning {
-    animation: cd-sweep 2.2s linear infinite;
-  }
-  @keyframes cd-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-  @keyframes cd-sweep {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.cd-deck-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: var(--cd-stroke) solid var(--cd-display);
+  border-radius: var(--cd-radius);
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--cd-display);
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cd-deck-button:hover { background: var(--cd-display-hover); }
+.cd-deck-button:focus-visible { outline: 2px solid var(--cd-display); outline-offset: 2px; }
+.cd-deck-button--dim { border-color: var(--cd-display-dim); color: var(--cd-display-dim); }
+.cd-deck-button--dim:hover { background: var(--cd-display-hover); color: var(--cd-display); }
+.cd-deck-button--destructive { border-color: var(--cd-alarm); color: var(--cd-alarm); }
+.cd-deck-button--destructive:hover { background: var(--cd-alarm-surface); }
+.cd-deck-button:disabled {
+  border-color: var(--cd-display-dim);
+  color: var(--cd-display-dim);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------------------------
+   Deck Input [control] — ground field, display-dim border, display caret.
+   Focus draws a display outline. Placeholders read ALL-CAPS.
+   Pair with .cd-block-caret for a retro block cursor.
+   -------------------------------------------------------------------------- */
+.cd-deck-input {
+  width: 100%;
+  min-width: 0;
+  border: var(--cd-stroke) solid var(--cd-display-dim);
+  border-radius: 3px;
+  padding: 7px 10px;
+  background: var(--cd-bg);
+  color: var(--cd-display-hi);
+  caret-color: var(--cd-display);
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.cd-deck-input::placeholder {
+  color: var(--cd-ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.cd-deck-input:focus {
+  border-color: var(--cd-display);
+  outline: 1px solid var(--cd-display);
+  outline-offset: 1px;
+}
+.cd-deck-input:disabled { border-color: var(--cd-display-dim); color: var(--cd-display-dim); opacity: 1; }
+.cd-block-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--cd-display);
+  box-shadow: 0 0 7px var(--cd-display);
+}
+
+/* ----------------------------------------------------------------------------
+   Deck Toggle [control] — rectangular track + chamfered thumb + state word.
+   Off = voice-dim ghost; on = display fill + glow, dark thumb. Pure-CSS state.
+   Markup: label > input[checkbox] + .cd-deck-toggle__track > __thumb, then
+   .cd-deck-toggle__word[data-on][data-off].
+   -------------------------------------------------------------------------- */
+.cd-deck-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--cd-ink-dim);
+}
+.cd-deck-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.cd-deck-toggle__track {
+  position: relative;
+  width: 44px;
+  height: 20px;
+  flex-shrink: 0;
+  background: var(--cd-voice-ghost);
+  border: var(--cd-stroke) solid var(--cd-voice-dim);
+}
+.cd-deck-toggle__thumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 16px;
+  background: var(--cd-voice-dim);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
+}
+.cd-deck-toggle input:checked + .cd-deck-toggle__track {
+  background: var(--cd-display);
+  border-color: var(--cd-display);
+  box-shadow: var(--cd-glow-active);
+}
+.cd-deck-toggle input:checked + .cd-deck-toggle__track .cd-deck-toggle__thumb {
+  transform: translateX(22px); /* 42px inner track - 18px thumb - 1px inset */
+  background: var(--cd-bg);
+}
+.cd-deck-toggle input:focus-visible + .cd-deck-toggle__track {
+  outline: 2px solid var(--cd-display);
+  outline-offset: 2px;
+}
+.cd-deck-toggle__word::after { content: attr(data-off); }
+.cd-deck-toggle input:checked ~ .cd-deck-toggle__word { color: var(--cd-display); }
+.cd-deck-toggle input:checked ~ .cd-deck-toggle__word::after { content: attr(data-on); }
+
+/* ----------------------------------------------------------------------------
+   Deck Tabs [control] — inversion pattern. Active tab = display fill + black
+   ink + glow; inactive = ghost outline. Markup: input[radio] + label pairs.
+   -------------------------------------------------------------------------- */
+.cd-deck-tabs { display: inline-flex; gap: 8px; }
+.cd-deck-tabs input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.cd-deck-tabs label {
+  border: var(--cd-stroke) solid var(--cd-display-ghost);
+  border-radius: var(--cd-radius);
+  padding: 5px 12px;
+  color: var(--cd-ink-dim);
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cd-deck-tabs label:hover { border-color: var(--cd-display); color: var(--cd-display); }
+.cd-deck-tabs input:checked + label {
+  border-color: var(--cd-display);
+  background: var(--cd-display);
+  box-shadow: var(--cd-glow-active);
+  color: var(--cd-black);
+}
+.cd-deck-tabs input:focus-visible + label { outline: 2px solid var(--cd-display); outline-offset: 2px; }
+
+/* ----------------------------------------------------------------------------
+   Deck Modal [control] — centered dialog on a NO-blur scrim + annotation-box
+   material. .cd-deck-modal--hazard escalates the frame to red hazard stripes.
+   Entrance (cd-modal-in) lives in motion.css.
+   -------------------------------------------------------------------------- */
+.cd-deck-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: var(--cd-modal-backdrop);
+}
+.cd-deck-modal {
+  width: 420px;
+  max-width: 92vw;
+  border: var(--cd-stroke) solid var(--cd-voice);
+  border-radius: var(--cd-radius);
+  padding: 16px 20px;
+  background: var(--cd-voice-surface);
+  box-shadow: var(--cd-glow-voice-box);
+  color: var(--cd-voice);
+}
+.cd-deck-modal__title {
+  margin: 0 0 12px;
+  font-family: var(--cd-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cd-voice);
+}
+.cd-deck-modal--hazard {
+  border-color: var(--cd-alarm);
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-image: var(--cd-hazard-stripe-red) 7;
+  background: var(--cd-alarm-surface);
+}
+.cd-deck-modal--hazard .cd-deck-modal__title { color: var(--cd-alarm); }
+
+/* ----------------------------------------------------------------------------
+   Deck Toast [control] — a transient annotation-box notice. The app fixes it
+   bottom-right; entrance (cd-toast-in) lives in motion.css.
+   -------------------------------------------------------------------------- */
+.cd-deck-toast {
+  max-width: min(420px, 100%);
+  border: var(--cd-stroke) solid var(--cd-voice);
+  border-radius: var(--cd-radius);
+  padding: 10px 16px;
+  background: var(--cd-voice-surface);
+  box-shadow: var(--cd-glow-voice-box);
+  color: var(--cd-voice-hi);
+  font-family: var(--cd-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* ----------------------------------------------------------------------------
+   Deck Table [control] — voice headers over a 2px rule, hairline row rules,
+   display row wash on hover. .is-pending dims a row; .is-latched flags a red
+   spine. Wrap the scroller in .cd-deck-scrollbar.
+   -------------------------------------------------------------------------- */
+.cd-deck-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--cd-font-mono);
+  font-size: 12px;
+  color: var(--cd-ink);
+}
+.cd-deck-table th {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--cd-voice-dim);
+  color: var(--cd-voice);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cd-deck-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--cd-voice-hairline);
+  white-space: nowrap;
+}
+.cd-deck-table tbody tr:hover td { background: var(--cd-display-hover); }
+.cd-deck-table tbody tr:last-child td { border-bottom: 0; }
+.cd-deck-table .is-pending td { opacity: 0.55; }
+.cd-deck-table .is-latched td:first-child { box-shadow: inset 3px 0 0 var(--cd-alarm); }
+.cd-deck-table .is-in { color: var(--cd-pos); }
+.cd-deck-table .is-out { color: var(--cd-neg); }
+
+/* ----------------------------------------------------------------------------
+   Deck Scrollbar [control] — thin ground track, voice-dim thumb, display on
+   hover. WebKit pseudo-elements plus a scrollbar-width/color fallback.
+   -------------------------------------------------------------------------- */
+/* Standard properties only where the WebKit pseudos don't exist (Firefox) —
+   in Chromium, setting scrollbar-width/color would suppress the pseudos and
+   lose the hover accent. */
+@supports not selector(::-webkit-scrollbar) {
+  .cd-deck-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cd-voice-dim) var(--cd-bg);
   }
 }
+.cd-deck-scrollbar::-webkit-scrollbar { width: 10px; height: 10px; }
+.cd-deck-scrollbar::-webkit-scrollbar-track { background: var(--cd-bg); }
+.cd-deck-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--cd-voice-dim);
+  border: 2px solid var(--cd-bg);
+}
+.cd-deck-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--cd-display); }
+
+/* ============================================================================
+   MOTION HOOKS — static frames here; the animation lives in motion.css.
+   These classes carry the structure the keyframes act on.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   Boot Sequence [motion] — power-on self test log + degauss line.
+   Per-char reveal + horizontal wipe animate in motion.css.
+   -------------------------------------------------------------------------- */
+.cd-boot-sequence {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 22px;
+  background: var(--cd-bg);
+}
+.cd-boot-sequence__log {
+  min-width: 300px;
+  color: var(--cd-voice);
+  font-family: var(--cd-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  line-height: 2.1;
+}
+.cd-boot-sequence__line { display: block; white-space: nowrap; }
+.cd-boot-sequence__line:last-child { color: var(--cd-ok); }
+.cd-boot-sequence__degauss {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--cd-white-flash);
+  box-shadow: var(--cd-glow-boot-line);
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+/* ----------------------------------------------------------------------------
+   Wire Pulse [motion] — an SVG dashed wire that carries a bright packet.
+   Apply .cd-wire to the resting dashed line, .cd-wire-pulse to the packet path.
+   -------------------------------------------------------------------------- */
+.cd-wire {
+  fill: none;
+  stroke: var(--cd-voice);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 9;
+}
+.cd-wire-pulse {
+  fill: none;
+  stroke: var(--cd-display);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 14 164;
+  stroke-dashoffset: 178;
+}
+
+/* ----------------------------------------------------------------------------
+   Radar Sweep [motion] — a conic cone rotating over an instrument dial.
+   Reuse the arc-gauge sweep element; motion.css spins it on .is-scanning.
+   -------------------------------------------------------------------------- */
+.cd-radar-sweep {
+  position: relative;
+  border-radius: 50%;
+  background: var(--cd-radar-cone);
+}
+
+/* ----------------------------------------------------------------------------
+   Poll Cascade [motion] — a manifest whose rows tick top-to-bottom each cycle.
+   Wrap dotted-leader rows; motion.css staggers the highlight down children.
+   -------------------------------------------------------------------------- */
+.cd-poll-cascade { display: grid; gap: 2px; }

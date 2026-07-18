@@ -4,27 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CYBER-DECK://REVIEW</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 0h14v14l-2 2H0V2z' fill='%230D0E15'/%3E%3Cpath d='M3 8h6M11 8h2M8 3v3M8 11v2' stroke='%23E8965A' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 0h14v14l-2 2H0V2z' fill='%2304040A'/%3E%3Cpath d='M3 8h6M11 8h2M8 3v3M8 11v2' stroke='%2339D7FF' stroke-width='1.5'/%3E%3C/svg%3E">
 <style>
   /* Self-contained tool chrome. Token values mirror the style pack so the
      tool itself speaks the language it reviews. */
   :root {
-    --cd-bg: #0D0E15;
-    --cd-surface-1: rgba(255, 255, 255, 0.03);
-    --cd-surface-2: rgba(255, 255, 255, 0.06);
-    --cd-surface-3: rgba(255, 255, 255, 0.10);
-    --cd-line: rgba(255, 255, 255, 0.14);
-    --cd-line-dim: rgba(255, 255, 255, 0.07);
+    /* v2 material binding: flat phosphor ground, purple chrome voice,
+       cyan interactive voice, amber = unsaved/warn accent. */
+    --cd-bg: #04040A;
+    --cd-surface-1: rgba(177, 140, 255, 0.04);
+    --cd-surface-2: rgba(177, 140, 255, 0.07);
+    --cd-surface-3: rgba(177, 140, 255, 0.12);
+    --cd-line: rgba(177, 140, 255, 0.32);
+    --cd-line-dim: rgba(177, 140, 255, 0.14);
     --cd-text: #D9DCE6;
     --cd-text-dim: #8A8FA3;
-    --cd-orange: #C96A15;
-    --cd-orange-bright: #E8965A;
-    --cd-red: #C2333C;
-    --cd-green: #4EAD28;
-    --cd-cyan: #2492BC;
+    --cd-orange: #39D7FF;
+    --cd-orange-bright: #7AE4FF;
+    --cd-warn: #FFB000;
+    --cd-red: #FF2B2B;
+    --cd-green: #4DFF7C;
+    --cd-cyan: #39D7FF;
     --cd-magenta: #D14FA6;
-    --cd-violet: #9B78E8;
-    --cd-glow: 0 0 6px rgba(232, 150, 90, 0.55);
+    --cd-violet: #B18CFF;
+    --cd-ink-dark: #04040A;
+    --cd-glow: 0 0 6px rgba(57, 215, 255, 0.55);
     --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
@@ -55,7 +59,7 @@
   }
   header h1 .accent { color: var(--cd-orange-bright); text-shadow: var(--cd-glow); }
   #save-state { margin-left: auto; }
-  #save-state.unsaved { color: var(--cd-orange-bright); }
+  #save-state.unsaved { color: var(--cd-warn); }
   #save-state.error { color: var(--cd-red); }
   #save-btn {
     font-family: var(--font-mono); letter-spacing: 0.12em; font-size: 11px;
@@ -63,7 +67,7 @@
     border: 1px solid var(--cd-orange); padding: 6px 18px; cursor: pointer;
     clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   }
-  #save-btn:hover { background: rgba(201, 106, 21, 0.15); }
+  #save-btn:hover { background: rgba(57, 215, 255, 0.12); }
 
   main { flex: 1; display: flex; min-height: 0; }
 
@@ -85,7 +89,7 @@
     color: var(--cd-text); border-left-color: var(--cd-orange);
     background: var(--cd-surface-2);
   }
-  .screen-item .count { color: var(--cd-orange-bright); }
+  .screen-item .count { color: var(--cd-warn); }
   .screen-item .count.zero { color: var(--cd-text-dim); opacity: 0.5; }
 
   /* ── stage ──────────────────────────────────────────────── */
@@ -116,7 +120,7 @@
     position: absolute; top: -11px; left: -11px;
     width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
     font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-    color: #0D0E15; background: var(--intent, var(--cd-cyan));
+    color: var(--cd-ink-dark); background: var(--intent, var(--cd-cyan));
     clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
     cursor: pointer; user-select: none;
   }
@@ -128,7 +132,7 @@
   .marker.resolved { opacity: 0.35; }
   #drag-ghost {
     position: absolute; z-index: 8; border: 1.5px dashed var(--cd-orange-bright);
-    background: rgba(201, 106, 21, 0.10); pointer-events: none; display: none;
+    background: rgba(57, 215, 255, 0.10); pointer-events: none; display: none;
   }
 
   /* ── right rail: annotations ────────────────────────────── */
@@ -147,7 +151,7 @@
   .anno-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .anno-head .idx {
     font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-    color: #0D0E15; background: var(--intent, var(--cd-cyan));
+    color: var(--cd-ink-dark); background: var(--intent, var(--cd-cyan));
     width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
     clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
   }
@@ -173,7 +177,7 @@
     background: transparent; color: var(--cd-text-dim);
     border: 1px solid var(--cd-line-dim);
   }
-  .intent-btn.active { color: #0D0E15; background: var(--ic); border-color: var(--ic); font-weight: 700; }
+  .intent-btn.active { color: var(--cd-ink-dark); background: var(--ic); border-color: var(--ic); font-weight: 700; }
   .pack-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
   .pack-chip {
     font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em;
@@ -220,7 +224,7 @@ const INTENTS = [
   { id: 'restyle',  color: 'var(--cd-violet)' },
   { id: 'keep',     color: 'var(--cd-green)' },
   { id: 'remove',   color: 'var(--cd-red)' },
-  { id: 'question', color: 'var(--cd-orange-bright)' },
+  { id: 'question', color: 'var(--cd-warn)' },
 ];
 const intentColor = id => (INTENTS.find(i => i.id === id) || INTENTS[0]).color;
 

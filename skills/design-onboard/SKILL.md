@@ -15,7 +15,11 @@ the design is approved, before any product code is written.
 **Prerequisites, load in order:**
 1. The `cyber-deck` skill (the binding design language).
 2. The style pack: `${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/pack.json`
-   + `style-pack.css` — mockups are built on these classes/tokens.
+   + `style-pack.css` + `motion.css` — mockups are built on these
+   classes/tokens (34 items: instruments, controls, motion flourishes).
+3. The demo app `${CLAUDE_PLUGIN_ROOT}/demo/index.html` — the reference
+   for how a whole application (nav, tables, forms, dialogs) wears the
+   language; show it to the user during the brief if they haven't seen it.
 
 ## Phase 1 — Brief
 
@@ -26,7 +30,7 @@ Interview the user, briefly (one round of questions, not a questionnaire):
 - **Screens**: which 2–4 screens matter first (usually: main deck, one
   detail view, one flow/settings)?
 - **Event sources**: what real events does the backend report? (Motion must
-  bind to these — §4. If there are none yet, the mockups stay static.)
+  bind to these — §6. If there are none yet, the mockups stay static.)
 - **Existing constraints**: brand names, component library already chosen,
   platform (web/desktop/mobile widths).
 
@@ -42,8 +46,9 @@ For each agreed screen, write a static, self-contained HTML mockup at
 - Fixture data must mirror the real domain (real entity names, plausible
   values) — a mockup full of lorem ipsum can't be evaluated as an
   instrument panel.
-- Full design-language compliance: anti-bento composition, layered
-  translucency, three-voice type, system-speak labels. Run the §11 review
+- Full design-language compliance: flat phosphor material, off-ghost
+  instruments, anti-bento composition, three-voice type, system-speak
+  labels, §8 control recipes for anything operable. Run the §14 review
   gate on each mockup before showing it.
 - Target 1440px wide; no external requests; no build step.
 

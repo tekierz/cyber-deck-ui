@@ -1,132 +1,312 @@
 {
-  "version": 1,
-  "base": "#0D0E15",
+  "version": 2,
+  "base": "#04040A",
   "items": [
     {
       "id": "chamfered-panel",
       "name": "Chamfered Panel",
       "category": "surface",
-      "sectionRef": "§3",
+      "sectionRef": "flat-plate",
       "cssClass": "cd-chamfered-panel",
       "whenToUse": "The default instrument surface — use for any panel that should read as machined hardware rather than a soft card.",
-      "description": "A translucent surface with clip-path corner chamfers and a thin HUD stroke. The anti-bento baseline: instrument, not bento box."
+      "description": "An opaque near-black plate with clip-path corner chamfers and a voice-dim stroke. Depth comes from drawn edges, not translucency."
     },
     {
       "id": "notched-panel",
       "name": "Notched Panel",
       "category": "surface",
-      "sectionRef": "§3",
+      "sectionRef": "chamfer-notch",
       "cssClass": "cd-notched-panel",
       "whenToUse": "Use when two panels should interlock, or a panel needs a keyed slot for a header tab or a neighbor to fill.",
-      "description": "A surface with an asymmetric notch cut from one edge so panels can key into each other instead of stacking as identical rectangles."
+      "description": "An opaque plate with an asymmetric notch cut from one edge so panels key into each other instead of stacking as identical rectangles."
     },
     {
       "id": "hud-corner-brackets",
       "name": "HUD Corner Brackets",
       "category": "frame",
-      "sectionRef": "§5",
+      "sectionRef": "chamfer-notch",
       "cssClass": "cd-hud-corner-brackets",
       "whenToUse": "Frame a focused instrument or a live-target region without adding a full boxed border.",
-      "description": "Thin-stroke L-brackets pinned to each corner via layered gradients — an angular HUD frame that marks a region as an instrument."
+      "description": "Thin L-brackets pinned to each corner via eight positioned gradient strokes; add .is-hot to promote them to the display hue."
     },
     {
       "id": "warning-stripe-border",
       "name": "Warning Stripe Border",
       "category": "frame",
-      "sectionRef": "§5",
+      "sectionRef": "hazard-stripes",
       "cssClass": "cd-warning-stripe-border",
-      "whenToUse": "Reserve for destructive-action zones, alert borders, and error states — stripes must mean something is wrong or dangerous.",
-      "description": "Diagonal EVA hazard striping as a repeating-linear-gradient border. A caution motif, used sparingly by design."
+      "whenToUse": "Reserve for destructive-action zones and caution states — stripes must mean something is wrong or dangerous.",
+      "description": "Diagonal amber hazard striping as a border-image; add .is-alarm to escalate to red. A caution motif, used sparingly by design."
     },
     {
       "id": "magi-status-block",
       "name": "MAGI Status Block",
       "category": "status",
-      "sectionRef": "§5",
+      "sectionRef": "zero-offset-glow",
       "cssClass": "cd-magi-status-block",
-      "whenToUse": "Report per-subsystem health — a connection, service, or pipeline — with a discrete state word.",
-      "description": "A subsystem status block with NOMINAL / SYNCING / STALE / ERROR variants; error state pulls in warning stripes and red."
+      "whenToUse": "Report per-subsystem health — a connection, service, or pipeline — with a discrete state word and a pilot LED.",
+      "description": "A subsystem status block with a glowing LED dot and NOMINAL / SYNCING / STALE / ERROR variants; error pulls in red and an alarm surface."
     },
     {
       "id": "seven-seg-hero",
       "name": "Seven-Seg Hero",
       "category": "readout",
-      "sectionRef": "§8",
+      "sectionRef": "off-ghost",
       "cssClass": "cd-seven-seg-hero",
       "whenToUse": "The single dominant number on a screen — a headline metric, balance, or primary telemetry value.",
-      "description": "An oversized tabular-nums display readout with phosphor glow tuned so the glow haloes but never blurs the digits."
+      "description": "An oversized tabular readout rendered over its faint unlit twin: set data-ghost to an all-8 mask. Seg glow haloes but never blurs the digits."
     },
     {
       "id": "mono-data-readout",
       "name": "Mono Data Readout",
       "category": "readout",
-      "sectionRef": "§8",
+      "sectionRef": "type-voices",
       "cssClass": "cd-mono-data-readout",
       "whenToUse": "Apply to every rendered numeric value — money, counts, metrics — so columns never shimmer when values update.",
-      "description": "The workhorse monospace value class with tabular-nums. The data voice of the three-voice type system."
+      "description": "The workhorse monospace value class with tabular-nums; .is-pos / .is-neg tint it with the semantic money hues."
     },
     {
       "id": "system-label",
       "name": "System Label",
       "category": "type",
-      "sectionRef": "§8",
+      "sectionRef": "type-voices",
       "cssClass": "cd-system-label",
       "whenToUse": "Label chrome — headers, field captions, section tags — in terse machine-voiced system-speak.",
-      "description": "Short uppercase, wide letter-spaced display-voice text. For labels only, never long prose."
+      "description": "Short uppercase, wide letter-spaced voice-hue text; .is-dim and .is-hot swap it to muted ink or the display hue. Labels only, never prose."
     },
     {
       "id": "leader-line-callout",
       "name": "Leader Line Callout",
       "category": "annotation",
-      "sectionRef": "§3",
+      "sectionRef": "css-textures",
       "cssClass": "cd-leader-line-callout",
       "whenToUse": "Annotate a value or region schematic-style instead of a caption-under-card, to break the grid.",
-      "description": "A schematic label with a leader line and terminal tick, borrowed from fighter-HUD and blueprint annotation."
+      "description": "A schematic label with a voice leader line and a display terminal tick, borrowed from fighter-HUD and blueprint annotation."
     },
     {
       "id": "arc-gauge",
       "name": "Arc Gauge",
       "category": "organic",
-      "sectionRef": "§3",
+      "sectionRef": "css-textures",
       "cssClass": "cd-arc-gauge",
       "whenToUse": "Provide the mandatory non-rectilinear counterweight on a screen while showing a bounded 0–100 value.",
-      "description": "A pure-CSS conic-gradient arc dial with a centered readout — an organic instrument, no rectangles."
+      "description": "A pure-CSS conic-gradient arc dial with a centered readout; add .is-scanning for a radar sweep across the ring."
     },
     {
       "id": "waveform-strip",
       "name": "Waveform Strip",
       "category": "organic",
-      "sectionRef": "§3",
+      "sectionRef": "css-textures",
       "cssClass": "cd-waveform-strip",
       "whenToUse": "Show a compact activity or signal trace as an organic counterweight along a panel edge.",
-      "description": "A pure-CSS bar-trace waveform built from a repeating gradient — a live-signal motif that reads as biology under armor."
+      "description": "A pure-CSS bar-trace waveform built from a repeating gradient and a clip-path envelope, with a small drop-shadow bloom."
+    },
+    {
+      "id": "annotation-box",
+      "name": "Annotation Box",
+      "category": "surface",
+      "sectionRef": "zero-offset-glow",
+      "cssClass": "cd-annotation-box",
+      "whenToUse": "Attach a framed note or key/value block beside an instrument — the deck's voice speaking about the data.",
+      "description": "A voice-framed card on the voice surface with inset + outset glow, a condensed uppercase title, and mono key/value rows."
+    },
+    {
+      "id": "band-header",
+      "name": "Band Header",
+      "category": "type",
+      "sectionRef": "type-voices",
+      "cssClass": "cd-band-header",
+      "whenToUse": "Open a screen section or band with an indexed, machine-voiced heading over a rule.",
+      "description": "A mono index tag beside a condensed display-hue title, seated on a 2px voice-dim rule, with an optional right-aligned aux readout."
+    },
+    {
+      "id": "dotted-leader",
+      "name": "Dotted Leader",
+      "category": "annotation",
+      "sectionRef": "css-textures",
+      "cssClass": "cd-dotted-leader",
+      "whenToUse": "Tie a label to its value across a gap — a spec sheet or core-stats row.",
+      "description": "A flex row whose dotted leader is a translateY-dropped bottom-border, landing the dots on the text baseline between label and value."
+    },
+    {
+      "id": "block-meter",
+      "name": "Block Meter",
+      "category": "readout",
+      "sectionRef": "off-ghost",
+      "cssClass": "cd-block-meter",
+      "whenToUse": "Show a small bounded quantity as discrete lit blocks — a burn-down or capacity bar.",
+      "description": "A row of ghost cells, each lit by a ::after whose width is set from --cd-fill; currentColor drives the fill and its bloom."
+    },
+    {
+      "id": "eq-tower",
+      "name": "EQ Tower",
+      "category": "organic",
+      "sectionRef": "off-ghost",
+      "cssClass": "cd-eq-tower",
+      "whenToUse": "Stack a VU-style column of segments for a per-bucket magnitude, filled from the bottom up.",
+      "description": "Stacked ghost segments lit with .is-on over a stripe-gradient chassis; a white energy band rises through it in motion."
+    },
+    {
+      "id": "status-led",
+      "name": "Status LED",
+      "category": "status",
+      "sectionRef": "zero-offset-glow",
+      "cssClass": "cd-status-led",
+      "whenToUse": "Mark a live pilot state inline beside a label — link health, feed status, a service light.",
+      "description": "A 7px round currentColor dot with a glow halo and a mono state word; --ok / --warn / --err set the hue and pulse rate."
+    },
+    {
+      "id": "hazard-plate",
+      "name": "Hazard Plate",
+      "category": "status",
+      "sectionRef": "hazard-stripes",
+      "cssClass": "cd-hazard-plate",
+      "whenToUse": "Raise a full-width emergency or all-clear banner — a genuine fault state or its resolution.",
+      "description": "Top/bottom hazard stripe bars over an alarm or resolved surface with a blinking condensed word; --red crawls, --green resolves static."
+    },
+    {
+      "id": "magi-node",
+      "name": "MAGI Node",
+      "category": "status",
+      "sectionRef": "chamfer-notch",
+      "cssClass": "cd-magi-node",
+      "whenToUse": "Render a node in a deliberation or consensus lattice — a voting subsystem in a tribunal readout.",
+      "description": "A chamfered hex clip-path plate with a voice border, box glow, and a currentColor ack dot; .is-alert / .is-standby / .is-consensus vary it."
     },
     {
       "id": "scanline-overlay",
       "name": "Scanline Overlay",
       "category": "texture",
-      "sectionRef": "§6",
+      "sectionRef": "css-textures",
       "cssClass": "cd-scanline-overlay",
       "whenToUse": "Lay CRT scanlines over a decorative surface — never over body text or data readouts.",
-      "description": "A repeating-linear-gradient scanline texture at ≤8% alpha applied via a pointer-events-none pseudo-element."
+      "description": "A 1px-on/2px-off scanline gradient at 8% black via a pointer-events-none pseudo-element; add --vignette for the companion edge darkening."
     },
     {
       "id": "phosphor-glow",
       "name": "Phosphor Glow",
       "category": "texture",
-      "sectionRef": "§6",
+      "sectionRef": "zero-offset-glow",
       "cssClass": "cd-phosphor-glow",
       "whenToUse": "Give a key readout or accent glyph a CRT phosphor bloom without blurring it.",
-      "description": "A text-shadow phosphor halo in the accent hue, tuned to glow around glyphs while keeping edges crisp."
+      "description": "A zero-offset text-shadow halo in the display hue; --voice and --alarm variants recolor the bloom while edges stay crisp."
     },
     {
       "id": "container-break",
       "name": "Container Break",
-      "category": "annotation",
-      "sectionRef": "§3",
+      "category": "texture",
+      "sectionRef": "css-textures",
       "cssClass": "cd-container-break",
       "whenToUse": "Let a big number, glyph, or rule deliberately overflow its panel bounds to defeat the bento grid.",
-      "description": "A utility that lets an element bleed past its panel edge — an intentional container break for organic composition."
+      "description": "A utility that bleeds an element past its panel edge with negative margins — an intentional container break for organic composition."
+    },
+    {
+      "id": "deck-button",
+      "name": "Deck Button",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-button",
+      "whenToUse": "Any command action on the deck — the default is a display-hue outline; escalate destructive actions.",
+      "description": "Mono caps on a transparent plate with a drawn 1px border; --dim and --destructive recolor it, hover fills, :active presses (motion.css)."
+    },
+    {
+      "id": "deck-input",
+      "name": "Deck Input",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-input",
+      "whenToUse": "Any text field on the deck — search, filters, form values.",
+      "description": "A ground field with a display-dim border, display caret, ALL-CAPS placeholder, and a display focus outline; pair .cd-block-caret for a block cursor."
+    },
+    {
+      "id": "deck-toggle",
+      "name": "Deck Toggle",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-toggle",
+      "whenToUse": "A binary switch with a visible state word — enable/disable, arm/safe.",
+      "description": "A rectangular track with a chamfered thumb: off = voice-dim ghost, on = display fill + glow with a dark thumb; the state word swaps via data-on/data-off."
+    },
+    {
+      "id": "deck-tabs",
+      "name": "Deck Tabs",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-tabs",
+      "whenToUse": "Switch between deck views or sub-sections with a clear active state.",
+      "description": "An inversion pattern: the active tab is a solid display fill with black ink and an active glow; inactive tabs are ghost outlines."
+    },
+    {
+      "id": "deck-modal",
+      "name": "Deck Modal",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-modal",
+      "whenToUse": "A focused dialog — confirm, edit, or a blocking prompt over the deck.",
+      "description": "A centered dialog on a no-blur scrim with annotation-box material; --hazard escalates the frame to red stripes; entrance is cd-modal-in."
+    },
+    {
+      "id": "deck-toast",
+      "name": "Deck Toast",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-toast",
+      "whenToUse": "A transient, non-blocking notice — a sync finished, a value committed.",
+      "description": "A compact annotation-box notice the app fixes bottom-right; entrance is cd-toast-in (motion.css)."
+    },
+    {
+      "id": "deck-table",
+      "name": "Deck Table",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-table",
+      "whenToUse": "Dense tabular data — a ledger, a manifest, any row/column readout.",
+      "description": "Voice headers over a 2px rule, hairline row rules, and a display row wash on hover; .is-pending dims a row, .is-latched flags a red spine."
+    },
+    {
+      "id": "deck-scrollbar",
+      "name": "Deck Scrollbar",
+      "category": "control",
+      "sectionRef": "controls",
+      "cssClass": "cd-deck-scrollbar",
+      "whenToUse": "Any scroll container on the deck that should not fall back to the OS scrollbar chrome.",
+      "description": "A thin ground track with a voice-dim thumb that lights display on hover, via WebKit pseudo-elements plus a scrollbar-width/color fallback."
+    },
+    {
+      "id": "boot-sequence",
+      "name": "Boot Sequence",
+      "category": "motion",
+      "sectionRef": "motion",
+      "cssClass": "cd-boot-sequence",
+      "whenToUse": "A one-shot power-on self test on first paint — a transition into the deck.",
+      "description": "A mono POST log revealed character-by-character, closed by a white degauss line that wipes vertically. Transition-class; runs once."
+    },
+    {
+      "id": "wire-pulse",
+      "name": "Wire Pulse",
+      "category": "motion",
+      "sectionRef": "motion",
+      "cssClass": "cd-wire-pulse",
+      "whenToUse": "Show energy or a packet traveling a wire between nodes on a lattice each cycle.",
+      "description": "An SVG dashed .cd-wire carries a bright .cd-wire-pulse packet via stroke-dashoffset. Choreographed-cycle; bind the period to a real poll."
+    },
+    {
+      "id": "radar-sweep",
+      "name": "Radar Sweep",
+      "category": "motion",
+      "sectionRef": "motion",
+      "cssClass": "cd-radar-sweep",
+      "whenToUse": "Sweep a conic cone around an instrument dial while it is actively scanning.",
+      "description": "A conic cone rotates over a dial (or the arc-gauge ring on .is-scanning). Choreographed-cycle; run only while real work is in flight."
+    },
+    {
+      "id": "poll-cascade",
+      "name": "Poll Cascade",
+      "category": "motion",
+      "sectionRef": "motion",
+      "cssClass": "cd-poll-cascade",
+      "whenToUse": "Tick a manifest's rows top-to-bottom to read as a periodic instrument re-poll.",
+      "description": "A wrapper that staggers a dim-and-restore highlight down its child rows. Choreographed-cycle; align the period to the refresh interval."
     }
   ]
 }

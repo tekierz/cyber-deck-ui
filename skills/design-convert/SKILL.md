@@ -15,9 +15,11 @@ annotations.
 **Prerequisites, load in order:**
 1. The `cyber-deck` skill (the binding design language — every rule applies).
 2. The style pack catalog: `${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/pack.json`
-   (14 ready-made implementations of the language; their CSS lives in
-   `style-pack.css` next to it — pull item CSS as starting points instead of
-   re-deriving).
+   (34 ready-made implementations of the language — instruments, controls,
+   and motion flourishes; CSS in `style-pack.css` + `motion.css` next to it —
+   pull item CSS as starting points instead of re-deriving).
+3. For a living reference of the target feel, open
+   `${CLAUDE_PLUGIN_ROOT}/demo/index.html` — the full demo app.
 
 ## Phase 1 — Inventory the project
 
@@ -25,7 +27,7 @@ annotations.
    routes/pages, the 3–8 views a user actually lives in.
 2. Find the seams the conversion will go through: the design-token system
    (CSS variables, Tailwind config, theme files), the component library
-   (shadcn/radix/MUI/…), global stylesheets. Note them — §9 of the design
+   (shadcn/radix/MUI/…), global stylesheets. Note them — §12 of the design
    language says the conversion REPLACES token values while keeping
    variable names.
 3. Capture the current state: screenshot each main screen at 1440px wide
@@ -60,20 +62,22 @@ as things to answer before coding.
 
 ## Phase 4 — Convert
 
-Order of operations (from the design language §9):
+Order of operations (from the design language §12):
 
-1. **Tokens first**: rewrite the project's token *values* to the cyber-deck
-   palette (§7) while keeping every variable *name* so the component
-   library keeps working. Add the new tokens the language needs (alert,
-   stripe, glow, layer-alpha). One commit-sized change, app still runs.
-2. **Shared chrome**: navigation, page frames, headers — system-speak
-   labels, HUD framing.
+1. **Tokens first**: rewrite the project's token *values* to the voice
+   architecture (§4, §10) while keeping every variable *name* so the
+   component library keeps working. Add the tokens the language needs
+   (voices with alpha steps, alarm, stripes, glows, ghost alphas). One
+   commit-sized change, app still runs.
+2. **Shared chrome**: navigation, page frames, headers, and the §8
+   interactive-control recipes (buttons, inputs, tabs, modals, tables) —
+   these carry the language into every corner of the app.
 3. **Per-screen recomposition**, ordered by annotation density (most
    annotated screen first). For each annotation, honor its intent and
    assigned pack items: copy the item's CSS from `style-pack.css` and adapt
    it into the project's token system (no `--cd-*` literals left behind —
    map them to the project's tokens).
-4. Anti-bento recomposition (§3) is part of the conversion, not garnish —
+4. Anti-bento recomposition (§5) is part of the conversion, not garnish —
    a converted screen that is still a uniform card grid is not converted.
 
 ## Phase 5 — Close the loop
@@ -83,7 +87,7 @@ Order of operations (from the design language §9):
 2. Re-screenshot the converted screens into `screens/` (overwriting), rerun
    the launcher (it rebuilds the manifest), and offer the user a re-review
    round. Repeat Phases 2–5 until no unresolved annotations remain.
-3. Run the design language's §11 review gate on the final result.
+3. Run the design language's §14 review gate on the final result.
 
 **Done when:** every annotation is resolved (or explicitly deferred by the
-user) and the §11 gate passes on each converted screen.
+user) and the §14 gate passes on each converted screen.
