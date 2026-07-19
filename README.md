@@ -7,15 +7,22 @@ tables, forms, and dialogs, not just dashboards.
 
 AI-generated UI drifts toward the same rounded-card bento grid every time.
 This plugin ships a prescriptive design language distilled from a real
-shipped application, a **34-item style pack** implementing it, an in-repo
-**demo app** proving it end to end, an **interactive review tool** where
-you annotate screens and assign pack items to specific elements, and four
-skills that put it all to work.
+shipped application, a **36-item style pack** implementing it (including
+canvas/SVG instrument helpers), an in-repo **demo app** proving it end to
+end, an **interactive review tool** where you annotate screens and assign
+pack items to specific elements, and four skills that put it all to work.
 
-![Demo app — OVERVIEW instrument deck](docs/screenshots/demo-overview.png)
-*The demo app's instrument deck: seven-seg hero with off-segment ghosts,
-MAGI consensus nodes with traveling wire pulses, block meters, dotted-leader
-manifest — all drawn phosphor on a flat near-black ground.*
+![Demo app — live telemetry hero band](docs/screenshots/demo-overview.png)
+*The demo's hero band: SVG seven-seg readouts with off-segment ghosts
+floating over a live canvas contour field (`sensor-field.js`) — wobbling
+at 30fps, drawn phosphor on a flat near-black ground.*
+
+![Demo app — status and tribunal bands](docs/screenshots/demo-bands.png)
+*Scrolling band flow: breathing VU equalizer with rising energy bands,
+channel-burn block meters, and the watchdog tribunal — hex analyst cores
+wired with traveling deliberation pulses and alarm finding cards. The
+deck idles at ~57 concurrent ambient animations plus two canvas loops,
+every one motivated and reduced-motion safe.*
 
 ## The material
 
@@ -38,10 +45,13 @@ project binds to its own hues.
   interactive-controls spec (buttons, inputs, toggles, tabs, modals,
   toasts, tables, scrollbars, loading/empty states), and a seven-step
   review gate.
-- **The style pack** (`core/assets/style-pack/`) — 34 catalogued items in
-  `pack.json` with token-driven implementations in `style-pack.css` and
-  the `motion.css` flourish library (every keyframe tagged with its
-  motivation class), rendered in `gallery.html`.
+- **The style pack** (`core/assets/style-pack/`) — 36 catalogued items in
+  `pack.json` with token-driven implementations in `style-pack.css`, the
+  `motion.css` flourish library (every keyframe tagged with its
+  motivation class), and two dependency-free instrument helpers:
+  `sensor-field.js` (the live canvas contour field) and `sevenseg.js`
+  (true SVG seven-segment digits with off-ghosts) — all rendered in
+  `gallery.html`.
 
 ![Style pack gallery](docs/screenshots/style-pack-gallery.png)
 *The style-pack specimen sheet: instruments, controls, and motion.*

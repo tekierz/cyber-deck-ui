@@ -61,6 +61,36 @@
   .cd-eq-tower.is-out { animation-delay: -2.1s; }
   .cd-eq-tower.is-out::after { animation-delay: -2.1s; }
 
+  /* cd-eq-flicker — ambient-instrument : the lead (top-lit) segment of a VU
+     tower flickers subtly, like a peak indicator riding the signal. Kept to
+     <= +/-20% opacity so it reads as a live filament, not a fault. */
+  @keyframes cd-eq-flicker {
+    0%, 90%, 100% { opacity: 1; }
+    93% { opacity: 0.82; }
+    96% { opacity: 0.92; }
+  }
+  .cd-eq-flicker,
+  .cd-eq-tower__seg.is-lead { animation: cd-eq-flicker 3.6s ease-in-out infinite; }
+
+  /* cd-lattice-drift — ambient-instrument : the deliberation chamber's energy
+     lattice drifts, so the chamber reads as powered. transform on the ::before
+     layer (not a background-position loop); the 36px shift == one tile, so the
+     loop is seamless. */
+  @keyframes cd-lattice-drift { to { transform: translateY(-36px); } }
+  .cd-magi-cluster::before { animation: cd-lattice-drift 7s linear infinite; }
+
+  /* cd-node-flash — choreographed-cycle : nodes acknowledge on the 5s
+     deliberation cycle; the consensus/second node lags so the vote reads as a
+     sequence, not a blink. */
+  @keyframes cd-node-flash {
+    0%, 7% { opacity: 0.24; }
+    16%, 100% { opacity: 0; }
+  }
+  .cd-node-flash::after,
+  .cd-magi-cluster .cd-magi-node::after { animation: cd-node-flash 5s ease-out infinite; }
+  .cd-magi-cluster .cd-magi-node:nth-child(2)::after { animation-delay: 1.45s; }
+  .cd-magi-cluster .cd-magi-node:nth-child(3)::after { animation-delay: 2.9s; }
+
   /* cd-wire-pulse — choreographed-cycle : a packet travels core -> consensus. */
   @keyframes cd-wire-flow { to { stroke-dashoffset: -14; } }
   @keyframes cd-wire-pulse {

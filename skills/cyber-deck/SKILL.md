@@ -15,8 +15,9 @@ generic card-grid UI.
 Companions in this plugin:
 - **Style pack** — `${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/`
   (`pack.json` catalog, `style-pack.css` + `motion.css` implementations,
-  `gallery.html` specimen sheet). Pull item CSS as starting points instead
-  of re-deriving these treatments.
+  `sensor-field.js` + `sevenseg.js` canvas/SVG instrument helpers,
+  `gallery.html` specimen sheet). Pull item CSS/JS as starting points
+  instead of re-deriving these treatments.
 - **Demo app** — `${CLAUDE_PLUGIN_ROOT}/demo/index.html`, the reference
   implementation: a full fictional application (instruments, table, forms,
   dialogs, motion lab) wearing the language end to end.
@@ -78,12 +79,13 @@ Instruments mimic real hardware — honestly, with light, not with plastic.
   plates, chevron tabs. Corner radii stay small (0–4px); softness reads as
   SaaS.
 - **The hardware vocabulary** (each has a style-pack implementation):
-  LED numeric displays (`seven-seg-hero`), segmented bar meters
-  (`block-meter`), VU equalizer towers (`eq-tower`), pilot LEDs
-  (`status-led`), printed-manifest dotted leaders (`dotted-leader`),
-  hazard placards (`hazard-plate`), schematic callouts
-  (`annotation-box`, `leader-line-callout`), chamfered node plates
-  (`magi-node`), CRT power-on (`boot-sequence`).
+  LED numeric displays (`seven-seg-hero`; `sevenseg.js` renders true SVG
+  segments), segmented bar meters (`block-meter`), VU equalizer towers
+  (`eq-tower`), pilot LEDs (`status-led`), printed-manifest dotted
+  leaders (`dotted-leader`), hazard placards (`hazard-plate`), schematic
+  callouts (`annotation-box`, `leader-line-callout`), chamfered node
+  plates (`magi-node`), live telemetry fields (`sensor-field` +
+  `sensor-field.js`), CRT power-on (`boot-sequence`).
 
 ## 4. Voice-token architecture
 
@@ -137,6 +139,15 @@ Concrete techniques — use several per screen:
 Rectangles are allowed — the *composition* of identical rectangles is
 what's banned. Asymmetry must still be motivated by hierarchy.
 
+**The canonical deck composition is a scrolling band flow, not a grid.**
+A main screen reads as full-width bands, each opened by an indexed band
+header (`SYS/02  PRESENT STATUS`), and it is allowed — expected — to
+scroll. The hero band fills the first viewport: a live telemetry field
+(canvas contour envelopes, `sensor-field`) with the seven-seg hero,
+side readouts, and annotation boxes **floating over the field**, not
+boxed beside it. Squeezing a deck into one viewport is what produces
+the banned panel grid; let the machine run long and layered instead.
+
 ## 6. Motion — heavy, and every frame motivated
 
 Lots of motion is welcome; **every animation must name its motivation in
@@ -151,12 +162,17 @@ pack's `motion.css` tags each flourish with one):
   active; progress bound to real progress events.
 - **Attention direction**: a single pulse to a changed value — then stop.
 - **Ambient instrument motion** (powered-on feel): LED pulses, trace
-  wobble, equalizer breathing. Instrument surfaces only — never text,
-  tables, forms, or money digits. Low amplitude (opacity ripples ≤ ±50%
-  on sub-9px indicators, ≤ 8% on larger surfaces; drift ≤ 2–3px), slow
-  periods (≥ 1.5s), and a **density budget**: a few live instruments per
-  screen, not a shimmer on everything (> ~4 looping elements → cut the
-  least meaningful).
+  wobble, equalizer breathing, a slowly rotating wireframe. Instrument
+  surfaces only — never text, tables, forms, or money digits. Low
+  amplitude (opacity ripples ≤ ±50% on sub-9px indicators, ≤ 8% on
+  larger surfaces; drift ≤ 2–3px), slow periods (≥ 1.5s), and a
+  **density budget counted in instruments, not keyframes**: a few live
+  instruments per screen (> ~4 → cut the least meaningful). One
+  equalizer breathing across twelve towers is ONE instrument — a
+  powered deck idles at dozens of running animations while obeying the
+  budget. Canvas instruments run rAF capped ~30fps, pause on
+  `document.hidden`, and draw one static composed frame under
+  `prefers-reduced-motion`.
 - **Choreographed cycles**: informational bands may run dramatic
   long-period choreography — a deliberation pulse traveling wires, radar
   sweeps, poll cascades ticking down a manifest, node acknowledgment

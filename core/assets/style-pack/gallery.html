@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CYBER-DECK STYLE PACK</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 0h14v14l-2 2H0V2z' fill='%2304040A'/%3E%3Cpath d='M3 8h6M11 8h2M8 3v3M8 11v2' stroke='%2339D7FF' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./style-pack.css" />
   <link rel="stylesheet" href="./motion.css" />
   <style>
@@ -108,7 +109,7 @@
   <div class="deck">
     <header class="deck-head">
       <h1>CYBER-DECK<b>://</b>STYLE-PACK</h1>
-      <span class="sub">— 34 UNITS CATALOGUED</span>
+      <span class="sub">— 36 UNITS CATALOGUED</span>
       <span class="meta">BASE #04040A · PHOSPHOR DECK — NOMINAL</span>
     </header>
 
@@ -120,6 +121,25 @@
     </div>
 
     <div class="field">
+
+      <!-- sensor-field (hero banner, canvas via sensor-field.js) -->
+      <section class="spec c-12">
+        <div class="spec-head"><span class="name">Sensor Field</span><span class="id">sensor-field</span><span class="cat">organic</span></div>
+        <div class="stage">
+          <div class="cd-sensor-field">
+            <canvas id="g-sensor" class="cd-sensor-field__canvas" aria-hidden="true"></canvas>
+            <div class="cd-sensor-field__overlay" style="top:14px;left:16px">
+              <div class="cd-annotation-box">
+                <div class="cd-annotation-box__title">Realtime Ledger Feed</div>
+                <div class="cd-annotation-box__row">TARGET <span class="cd-annotation-box__value">ALL ACCOUNTS (12)</span></div>
+                <div class="cd-annotation-box__row">ORIGIN <span class="cd-annotation-box__value">PLAID SYNC + LOCAL SQLITE</span></div>
+              </div>
+            </div>
+            <div class="cd-sensor-field__overlay cd-sensor-field__axis" style="bottom:12px;left:18px">INCOME ABOVE / BURN BELOW / ±$4K/WK</div>
+          </div>
+        </div>
+        <p class="cap">The hero telemetry band: a live contour field (sensor-field.js) of nested channel envelopes with a low-amplitude wobble, instruments floating over it. 30fps, pauses when hidden, one static frame under reduced motion.</p>
+      </section>
 
       <!-- chamfered-panel -->
       <section class="spec c-7 cd-scanline-overlay">
@@ -137,14 +157,20 @@
         <p class="cap">The default instrument surface — use for any panel that should read as machined hardware rather than a soft card.</p>
       </section>
 
-      <!-- seven-seg-hero -->
+      <!-- seven-seg-hero (CSS fallback + sevenseg.js SVG renderer) -->
       <section class="spec c-5 push">
         <div class="spec-head"><span class="name">Seven-Seg Hero</span><span class="id">seven-seg-hero</span><span class="cat">readout</span></div>
-        <div class="stage">
-          <div class="cd-system-label">CORE OUTPUT</div>
-          <div class="cd-seven-seg-hero" data-ghost="88.88">98.42</div>
+        <div class="stage" style="display:grid;gap:14px">
+          <div>
+            <div class="cd-system-label is-dim">CSS FALLBACK · data-ghost</div>
+            <div class="cd-seven-seg-hero" data-ghost="88.88">98.42</div>
+          </div>
+          <div>
+            <div class="cd-system-label is-dim">SVG RENDERER · sevenseg.js</div>
+            <div id="g-seg-live" style="font-size:2.6rem"></div>
+          </div>
         </div>
-        <p class="cap">The single dominant number on a screen. Lit digits render over their faint unlit twin (data-ghost mask) — the LED-display trick.</p>
+        <p class="cap">The single dominant number on a screen. The CSS class ghosts an all-8 mask (no-JS fallback); sevenseg.js draws true SVG segments — every segment always present, unlit ones at --cd-seg-off.</p>
       </section>
 
       <!-- magi-status-block -->
@@ -290,17 +316,22 @@
         <p class="cap">Let a big number, glyph, or rule deliberately overflow its panel bounds to defeat the bento grid.</p>
       </section>
 
-      <!-- annotation-box -->
+      <!-- annotation-box (+ is-alarm finding-card variant) -->
       <section class="spec c-5">
         <div class="spec-head"><span class="name">Annotation Box</span><span class="id">annotation-box</span><span class="cat">surface</span></div>
-        <div class="stage">
+        <div class="stage" style="display:grid;gap:12px">
           <div class="cd-annotation-box">
             <div class="cd-annotation-box__title">TELEMETRY</div>
             <div class="cd-annotation-box__row">WINDOW <span class="cd-annotation-box__value">90D</span></div>
             <div class="cd-annotation-box__row">SAMPLES <span class="cd-annotation-box__value">4,182</span></div>
           </div>
+          <div class="cd-annotation-box is-alarm">
+            <div class="cd-annotation-box__title">FINDING · DUP CHARGE</div>
+            <div class="cd-annotation-box__row">TXN <span class="cd-annotation-box__value">SQ *COFFEE ×2</span></div>
+            <div class="cd-annotation-box__row">DELTA <span class="cd-annotation-box__value">-$5.40</span></div>
+          </div>
         </div>
-        <p class="cap">A voice-framed note or key/value block beside an instrument — the deck's voice speaking about the data.</p>
+        <p class="cap">A voice-framed note or key/value block beside an instrument. The .is-alarm variant is the finding-card look — red frame + alarm surface.</p>
       </section>
 
       <!-- band-header -->
@@ -344,13 +375,13 @@
         <div class="spec-head"><span class="name">EQ Tower</span><span class="id">eq-tower</span><span class="cat">organic</span></div>
         <div class="stage" style="display:flex;gap:10px;justify-content:center">
           <span class="cd-eq-tower is-in">
-            <i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i>
+            <i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on is-lead"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i>
           </span>
           <span class="cd-eq-tower is-out">
-            <i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i>
+            <i class="cd-eq-tower__seg is-on"></i><i class="cd-eq-tower__seg is-on is-lead"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i><i class="cd-eq-tower__seg"></i>
           </span>
         </div>
-        <p class="cap">A VU-style column of segments filled bottom-up; a white energy band rises through it.</p>
+        <p class="cap">A VU-style column of segments filled bottom-up; a white energy band rises through it and the lead segment flickers (cd-eq-flicker).</p>
       </section>
 
       <!-- status-led -->
@@ -389,6 +420,19 @@
           <span class="cd-magi-node is-standby"><span class="cd-magi-node__role">BALTHASAR</span><span class="cd-magi-node__state">STBY</span></span>
         </div>
         <p class="cap">A node in a deliberation or consensus lattice — a voting subsystem in a tribunal readout.</p>
+      </section>
+
+      <!-- magi-cluster (nodes over drifting lattice, staggered ack flash) -->
+      <section class="spec c-6">
+        <div class="spec-head"><span class="name">MAGI Cluster</span><span class="id">magi-cluster</span><span class="cat">status</span></div>
+        <div class="stage" style="display:grid;place-items:center">
+          <div class="cd-magi-cluster" style="width:240px;height:200px">
+            <span class="cd-magi-node" style="position:absolute;top:0;left:0"><span class="cd-magi-node__role">CASPER</span><span class="cd-magi-node__state">LIVE</span><span class="cd-magi-node__ack"></span></span>
+            <span class="cd-magi-node" style="position:absolute;top:0;right:0"><span class="cd-magi-node__role">MELCHIOR</span><span class="cd-magi-node__state">LIVE</span><span class="cd-magi-node__ack"></span></span>
+            <span class="cd-magi-node is-consensus" style="position:absolute;bottom:0;left:65px"><span class="cd-magi-node__role">CONSENSUS</span><span class="cd-magi-node__state">VOTE</span><span class="cd-magi-node__ack"></span></span>
+          </div>
+        </div>
+        <p class="cap">The deliberation chamber: magi-nodes over a drifting energy lattice (cd-lattice-drift). Nodes acknowledge in sequence on the 5s cycle (cd-node-flash).</p>
       </section>
 
     </div>
@@ -593,6 +637,28 @@
           line.appendChild(s);
         });
       });
+    })();
+  </script>
+
+  <!-- Instrument helpers — plain scripts, relative src, safe over file:// -->
+  <script src="./sensor-field.js"></script>
+  <script src="./sevenseg.js"></script>
+  <script>
+    /* Mount the ambient instruments with fixture data. The helpers never
+       fabricate activity — the gallery supplies these demo channels. */
+    (function () {
+      if (!window.cyberDeck) return;
+      var N = 64, income = [], burn = [];
+      for (var i = 0; i < N; i += 1) {
+        var t = i / N;
+        income.push(55 + 30 * Math.sin(t * 7) + 12 * Math.sin(t * 23) + 8 * Math.sin(t * 41));
+        burn.push(-(40 + 24 * Math.sin(t * 6 + 1.5) + 14 * Math.sin(t * 19) + 6 * Math.sin(t * 37)));
+      }
+      window.cyberDeck.mountSensorField(document.getElementById("g-sensor"), {
+        series: [income, burn],
+        nesting: 6
+      });
+      window.cyberDeck.renderSevenSeg(document.getElementById("g-seg-live"), "1,284.06", { tone: "display", glow: true });
     })();
   </script>
 </body>

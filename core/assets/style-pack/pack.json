@@ -54,7 +54,7 @@
       "sectionRef": "off-ghost",
       "cssClass": "cd-seven-seg-hero",
       "whenToUse": "The single dominant number on a screen — a headline metric, balance, or primary telemetry value.",
-      "description": "An oversized tabular readout rendered over its faint unlit twin: set data-ghost to an all-8 mask. Seg glow haloes but never blurs the digits."
+      "description": "An oversized tabular readout rendered over its faint unlit twin: set data-ghost to an all-8 mask. Seg glow haloes but never blurs the digits. This CSS class is the no-JS fallback; sevenseg.js (window.cyberDeck.renderSevenSeg) renders true SVG segments with tone/glow options for live values."
     },
     {
       "id": "mono-data-readout",
@@ -172,6 +172,24 @@
       "cssClass": "cd-magi-node",
       "whenToUse": "Render a node in a deliberation or consensus lattice — a voting subsystem in a tribunal readout.",
       "description": "A chamfered hex clip-path plate with a voice border, box glow, and a currentColor ack dot; .is-alert / .is-standby / .is-consensus vary it."
+    },
+    {
+      "id": "magi-cluster",
+      "name": "MAGI Cluster",
+      "category": "status",
+      "sectionRef": "chamfer-notch",
+      "cssClass": "cd-magi-cluster",
+      "whenToUse": "Arrange several magi-nodes as one deliberation chamber — a tribunal or consensus panel that reads as powered.",
+      "description": "A positioning frame whose ::before draws a drifting energy lattice behind the nodes; cd-lattice-drift (ambient) and cd-node-flash (5s deliberation cycle) animate it in motion.css."
+    },
+    {
+      "id": "sensor-field",
+      "name": "Sensor Field",
+      "category": "organic",
+      "sectionRef": "css-textures",
+      "cssClass": "cd-sensor-field",
+      "whenToUse": "The hero telemetry band — a live contour field of channel envelopes with instruments floating over it.",
+      "description": "A full-bleed frame that hosts a sensor-field.js canvas (window.cyberDeck.mountSensorField): faint grid, zero axis, and nested channel envelopes with a low-amplitude wobble. 30fps, pauses when hidden, one static frame under reduced motion; colors from --cd-* tokens."
     },
     {
       "id": "scanline-overlay",

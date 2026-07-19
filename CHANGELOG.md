@@ -1,12 +1,33 @@
 # Changelog
 
-## 2.0.0 — 2026-07-18
+## 2.0.0 — 2026-07-19
 
-**Direction re-base (breaking).** The language is now generalized from the
-approved v3 "MAGI DECK" execution of its source application — a flat
-phosphor deck with material/skeuomorphic instrument effects. The earlier
-glass/translucency execution (surface alpha stacks, `backdrop-filter`,
-`#0D0E15` base) is retired and documented as rejected.
+**Direction re-base + ambient fidelity (breaking).** The language is
+generalized from the approved v3 "MAGI DECK" execution of its source
+application; the earlier glass/translucency execution is retired.
+
+### The powered-on signature (ambient round)
+
+- **Instrument helpers** (`core/assets/style-pack/`): `sensor-field.js` —
+  the live canvas contour field (nested channel envelopes, sine wobble,
+  30fps, pauses when hidden, static frame under reduced motion) — and
+  `sevenseg.js` — true SVG seven-segment digits with off-segment ghosts,
+  tones, and glow. Pack grows to 36 items (`sensor-field`,
+  `magi-cluster`); `motion.css` gains `cd-eq-flicker`, `cd-lattice-drift`,
+  `cd-node-flash`; `annotation-box` gains the alarm finding-card variant.
+- **Demo rebuilt as the canonical band flow**: a scrolling OVERVIEW —
+  live telemetry hero band with SVG seven-seg readouts floating over the
+  canvas, breathing VU equalizer + channel-burn band, watchdog tribunal
+  with deliberation choreography, rotating wireframe local-core orb +
+  polling manifest — idling at ~57 ambient animations plus two canvas
+  loops, matching the source deck's density. Motion Lab grows to 17
+  stages. Masthead gains framed numbered tabs and a seven-seg clock.
+- **Skill**: the band-flow composition is now written into the language
+  (scrolling bands with instruments over a live field — not a panel
+  grid), and the ambient budget is defined per-instrument with canvas
+  rules.
+
+### The re-base
 
 - **Core skill rewritten**: flat `#04040A` material ground; a Materials &
   skeuomorphism section (off-segment/off-block ghosts, zero-offset glow

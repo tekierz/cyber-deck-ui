@@ -1,7 +1,7 @@
 {
   "name": "cyber-deck-ui",
   "version": "2.0.0",
-  "description": "Cyber-deck design language plugin — flat-phosphor instrument-panel UI (cyberpunk / retro-future / CRT / EVA) for whole applications, with a 34-item style pack + motion flourish library, an in-repo demo app, an interactive local annotation tool, and skills to convert, onboard, maximize, or refine a design.",
+  "description": "Cyber-deck design language plugin — flat-phosphor instrument-panel UI (cyberpunk / retro-future / CRT / EVA) for whole applications, with a 36-item style pack + motion flourish library + canvas instrument helpers, an in-repo demo app, an interactive local annotation tool, and skills to convert, onboard, maximize, or refine a design.",
   "author": {
     "name": "tekierz"
   }

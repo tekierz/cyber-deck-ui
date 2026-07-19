@@ -67,6 +67,7 @@
   --cd-seg-off: rgba(57, 215, 255, 0.08);
   --cd-seg-off-red: rgba(255, 43, 43, 0.08);
   --cd-seg-off-green: rgba(77, 255, 124, 0.08);
+  --cd-seg-off-amber: rgba(255, 176, 0, 0.08);
   --cd-block-ghost: rgba(177, 140, 255, 0.16);
   --cd-eq-band: rgba(255, 255, 255, 0.22);
 
@@ -85,6 +86,7 @@
   --cd-glow-voice-seg: drop-shadow(0 0 4px rgba(177, 140, 255, 0.60)) drop-shadow(0 0 16px rgba(177, 140, 255, 0.26));
   --cd-glow-ok-seg: drop-shadow(0 0 4px rgba(77, 255, 124, 0.60)) drop-shadow(0 0 14px rgba(77, 255, 124, 0.25));
   --cd-glow-alarm-seg: drop-shadow(0 0 4px rgba(255, 43, 43, 0.65)) drop-shadow(0 0 16px rgba(255, 43, 43, 0.30));
+  --cd-glow-amber-seg: drop-shadow(0 0 4px rgba(255, 176, 0, 0.60)) drop-shadow(0 0 16px rgba(255, 176, 0, 0.26));
   --cd-glow-voice-box: 0 0 10px rgba(177, 140, 255, 0.18), inset 0 0 14px rgba(177, 140, 255, 0.05);
   --cd-glow-display-box: 0 0 10px rgba(57, 215, 255, 0.18), inset 0 0 14px rgba(57, 215, 255, 0.05);
   --cd-glow-active: 0 0 12px rgba(57, 215, 255, 0.50);
@@ -411,6 +413,39 @@
 }
 
 /* ----------------------------------------------------------------------------
+   Sensor Field [organic] — full-bleed live telemetry field frame. Hosts a
+   sensor-field.js canvas behind floating instruments: the canvas sits at
+   z-index -1 inside an isolated stacking context so annotation boxes and axis
+   labels overlap it as one machine. See sensor-field.js for the draw loop.
+   -------------------------------------------------------------------------- */
+.cd-sensor-field {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 220px;
+  background: var(--cd-bg);
+  border-bottom: 1px solid var(--cd-voice-dim);
+}
+.cd-sensor-field__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.cd-sensor-field__overlay {
+  position: absolute;
+  z-index: 2;
+  max-width: min(340px, calc(100% - 32px));
+}
+.cd-sensor-field__axis {
+  font-family: var(--cd-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--cd-voice);
+}
+
+/* ----------------------------------------------------------------------------
    Annotation Box [surface] — voice-framed info card with kv rows.
    Condensed title over mono key/value rows; inset + outset voice glow.
    -------------------------------------------------------------------------- */
@@ -438,6 +473,16 @@
   color: var(--cd-voice);
 }
 .cd-annotation-box__value { color: var(--cd-voice-hi); }
+/* Alarm variant — the finding-card look: red frame + alarm surface, no glow. */
+.cd-annotation-box.is-alarm {
+  border-color: var(--cd-alarm);
+  background: var(--cd-alarm-surface);
+  box-shadow: none;
+  color: var(--cd-alarm);
+}
+.cd-annotation-box.is-alarm .cd-annotation-box__title { color: var(--cd-alarm); }
+.cd-annotation-box.is-alarm .cd-annotation-box__row { color: var(--cd-ink); }
+.cd-annotation-box.is-alarm .cd-annotation-box__value { color: var(--cd-alarm); }
 
 /* ----------------------------------------------------------------------------
    Band Header [type] — section header: index tag + condensed title over rule.
@@ -681,6 +726,41 @@
   color: var(--cd-ink-faint);
 }
 .cd-magi-node.is-standby .cd-magi-node__state { color: var(--cd-ink-faint); }
+/* Ack-flash overlay — clipped to the hex by the parent's clip-path. Static at
+   opacity 0; cd-node-flash (motion.css) pulses it on the deliberation cycle. */
+.cd-magi-node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   MAGI Cluster [status] — the deliberation chamber: magi-nodes arranged over a
+   drifting energy lattice. Position nodes inside with absolute/flex as needed.
+   The lattice is a ::before layer (transform-drifted in motion.css, not a
+   background-position loop) that bleeds past the frame so the drift never
+   reveals an edge.
+   -------------------------------------------------------------------------- */
+.cd-magi-cluster {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cd-magi-cluster::before {
+  content: "";
+  position: absolute;
+  inset: -36px;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(30deg, transparent 47%, var(--cd-voice-hover) 49%, transparent 51%),
+    linear-gradient(-30deg, transparent 47%, var(--cd-voice-hover) 49%, transparent 51%);
+  background-size: 34px 36px;
+}
+.cd-magi-cluster > * { position: relative; z-index: 1; }
 
 /* ============================================================================
    TEXTURE
