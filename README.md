@@ -81,21 +81,19 @@ ordinary app surfaces.*
 
 ## Install
 
-From the tikiLabMarket marketplace:
+From the Dalt's Bazar marketplace:
 
 ```bash
-/plugin marketplace add tekierz/tikiLabMarket
-/plugin install cyber-deck-ui@tikiLabMarket
-```
-
-Or straight from this repo:
-
-```bash
-/plugin marketplace add tekierz/cyber-deck-ui
-/plugin install cyber-deck-ui@cyber-deck-ui
+/plugin marketplace add tekierz/dalts-bazar
+/plugin install cyber-deck-ui@dalts-bazar
 ```
 
 Then reload with `/reload-plugins`.
+
+**Prerequisites.** The review tool needs `python3` and `curl` on your PATH
+(stdlib only, no packages). Automatic screenshot capture in `design-convert`
+and the `make-it-*` passes needs a browser tool (Playwright MCP or Claude in
+Chrome); without one, drop PNGs into `.cyber-deck/review/screens/` yourself.
 
 ## Skills
 
@@ -113,10 +111,16 @@ add a line to your `CLAUDE.md` such as:
 
 > Load the `cyber-deck` skill before any UI work.
 
-`skills/cyber-deck/references/taxbot9000-example.md` shows the language
-bound to the real application it was distilled from, as a template for
-writing your own project-level binding (which `design-onboard` produces
-for you).
+`skills/cyber-deck/references/worked-binding.md` is the complete "MAGI
+DECK" binding — every hue, alpha step, instrument recipe, and motion
+period — so the look can be recreated exactly, and it doubles as the
+template for your own project-level binding (which `design-onboard`
+produces for you).
+
+## Changelog
+
+- **2.0.0** (2026-07-19) — flat-phosphor re-base, whole-app controls, demo app,
+  36-item pack. Full history in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

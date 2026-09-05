@@ -16,7 +16,8 @@ the design is approved, before any product code is written.
 1. The `cyber-deck` skill (the binding design language).
 2. The style pack: `${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/pack.json`
    + `style-pack.css` + `motion.css` — mockups are built on these
-   classes/tokens (34 items: instruments, controls, motion flourishes).
+   classes/tokens (`pack.json` is the catalog: instruments, controls, motion
+   flourishes).
 3. The demo app `${CLAUDE_PLUGIN_ROOT}/demo/index.html` — the reference
    for how a whole application (nav, tables, forms, dialogs) wears the
    language; show it to the user during the brief if they haven't seen it.
@@ -73,7 +74,7 @@ The approved mockups become the project's design contract:
 
 1. Write a project-level binding document (commit it in the project, e.g.
    `docs/design/` or a project skill) modeled on
-   `${CLAUDE_PLUGIN_ROOT}/skills/cyber-deck/references/taxbot9000-example.md`:
+   `${CLAUDE_PLUGIN_ROOT}/skills/cyber-deck/references/worked-binding.md`:
    the general language pinned to this domain — its token names, semantic
    hues, type utilities, event sources for motion, and per-screen
    composition notes distilled from the approved mockups.

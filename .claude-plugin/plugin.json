@@ -1,8 +1,22 @@
 {
   "name": "cyber-deck-ui",
   "version": "2.0.0",
-  "description": "Cyber-deck design language plugin — flat-phosphor instrument-panel UI (cyberpunk / retro-future / CRT / EVA) for whole applications, with a 36-item style pack + motion flourish library + canvas instrument helpers, an in-repo demo app, an interactive local annotation tool, and skills to convert, onboard, maximize, or refine a design.",
+  "description": "Keeps AI-generated UI from collapsing into the same rounded-card bento grid: a flat-phosphor instrument-panel design language (cyberpunk / retro-future / CRT / EVA) for whole applications, with a 36-item style pack + motion flourish library + canvas instrument helpers, an in-repo demo app, an interactive local annotation tool, and skills to convert, onboard, maximize, or refine a design.",
   "author": {
     "name": "tekierz"
-  }
+  },
+  "homepage": "https://github.com/tekierz/cyber-deck-ui",
+  "repository": "https://github.com/tekierz/cyber-deck-ui",
+  "license": "Apache-2.0",
+  "keywords": [
+    "design",
+    "ui",
+    "design-system",
+    "cyberpunk",
+    "retro-future",
+    "crt",
+    "evangelion",
+    "instrument-panel",
+    "style-pack"
+  ]
 }

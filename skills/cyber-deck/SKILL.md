@@ -1,6 +1,6 @@
 ---
 name: cyber-deck
-description: Cyber-deck design language (cyberpunk / retro-future / CRT / EVA command deck) — load BEFORE any UI, mock, styling, theming, or component work in a project that has adopted this aesthetic.
+description: Cyber-deck design language (cyberpunk / retro-future / CRT / EVA instrument panel). Load BEFORE any UI work — mocks, styling, theming, components, motion — in a project that has adopted this aesthetic. Use when a request mentions a cyber-deck, command deck, MAGI deck, HUD, phosphor glow, seven-seg readouts, or hazard stripes.
 ---
 
 # Cyber-Deck Design Language
@@ -21,8 +21,10 @@ Companions in this plugin:
 - **Demo app** — `${CLAUDE_PLUGIN_ROOT}/demo/index.html`, the reference
   implementation: a full fictional application (instruments, table, forms,
   dialogs, motion lab) wearing the language end to end.
-- **Worked binding** — `references/taxbot9000-example.md`, the language
-  pinned to the real application it was distilled from.
+- **Worked binding** — `references/worked-binding.md`, the complete
+  "MAGI DECK" binding (hues, alpha steps, instrument recipes, motion
+  periods) — copy it to recreate the look, or use it as the template for
+  a project's own binding.
 
 ## 1. The aesthetic in one paragraph
 

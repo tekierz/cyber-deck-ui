@@ -29,8 +29,9 @@ screen against each section of the design language and note concrete gaps:
   panels or coloring labels (§4/§10)
 - numeric readouts missing mono + `tabular-nums`; labels missing the
   uppercase/tracked display voice; long text wrongly uppercased (§11)
-- unmotivated or decorative animation; ambient loops over the ~4/screen
-  density budget; missing `prefers-reduced-motion` handling (§6)
+- unmotivated or decorative animation; ambient instruments over the
+  ~4/screen density budget (§6 counts instruments, not keyframes); missing
+  `prefers-reduced-motion` handling
 - controls off-language: active states not inverted, missing focus ring,
   disabled going translucent instead of dimming, skeleton shimmer where
   voice-narrated loading belongs (§8)

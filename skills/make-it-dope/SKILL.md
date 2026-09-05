@@ -12,7 +12,7 @@ cyber-deck language to its ceiling. This is a *design* pass: visual and
 motion changes, not feature work.
 
 **Prerequisites:** load the `cyber-deck` skill, and read
-`${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/pack.json` — the pack's 34
+`${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/pack.json` — the pack's
 items are your ammunition; `style-pack.css` + `motion.css` have the
 starting-point CSS. `${CLAUDE_PLUGIN_ROOT}/demo/index.html` (especially
 its Motion Lab view) shows every flourish at full throttle.
@@ -49,10 +49,11 @@ ceiling:
 - **§6 Motion, all eight classes** — a hook for EVERY event on your Step-0
   list (count-up, stream-in, scan-while-working, one attention pulse) PLUS
   the flourish tiers: ambient instrument motion up to the density budget
-  (~4 live loops), one **choreographed cycle** telling a real story (wire
-  pulse → node acks, radar sweep, poll cascade), press feedback on every
-  control, modal/toast entries, and a **boot sequence** (typed self-test +
-  degauss) as the app's power-on. `motion.css` has all of these ready.
+  (~4 live instruments, counted per §6), one **choreographed cycle**
+  telling a real story (wire pulse → node acks, radar sweep, poll cascade),
+  press feedback on every control, modal/toast entries, and a **boot
+  sequence** (typed self-test + degauss) as the app's power-on. `motion.css`
+  has all of these ready.
 - **§7 EVA vocabulary** — all chrome labels in system-speak
   (`SYNC://REMOTE`, `LEDGER FIELD — NOMINAL`); MAGI-style status blocks
   for every real subsystem; HUD corner brackets and chamfered frames
@@ -74,8 +75,8 @@ Maximalism raises intensity, never lowers these:
    digits stay crisp, glow is a halo behind them, never blur.
 2. Every animation still names its motivation class in one sentence —
    decoration loops are still banned, and the ambient density budget
-   (~4 live loops per screen) still holds. More motion means more
-   *motivated* motion.
+   (~4 live instruments per screen, counted per §6) still holds. More
+   motion means more *motivated* motion.
 3. NO glass and no plastic: zero `backdrop-filter`, zero translucent panel
    fills, zero bevels/emboss/noise. `transform`/`opacity` animation only;
    textures stay CSS gradients.

@@ -15,9 +15,9 @@ annotations.
 **Prerequisites, load in order:**
 1. The `cyber-deck` skill (the binding design language — every rule applies).
 2. The style pack catalog: `${CLAUDE_PLUGIN_ROOT}/core/assets/style-pack/pack.json`
-   (34 ready-made implementations of the language — instruments, controls,
-   and motion flourishes; CSS in `style-pack.css` + `motion.css` next to it —
-   pull item CSS as starting points instead of re-deriving).
+   (the catalog of ready-made implementations of the language — instruments,
+   controls, and motion flourishes; CSS in `style-pack.css` + `motion.css`
+   next to it — pull item CSS as starting points instead of re-deriving).
 3. For a living reference of the target feel, open
    `${CLAUDE_PLUGIN_ROOT}/demo/index.html` — the full demo app.
 
